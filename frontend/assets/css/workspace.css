@@ -720,3 +720,13 @@ a.ed-workspace-nav-item:hover {
         transition: none !important;
     }
 }
+
+/* Allow all Workspace header controls to wrap on narrow screens. */
+@media (max-width: 400px) {
+    .ed-workspace-header-content { flex-wrap: wrap; gap: .5rem; }
+    .ed-workspace-header-actions { flex-shrink: 0; }
+    .ed-workspace-avatar { flex: 0 0 40px; }
+}
+
+.ed-workspace-page #workspace-sidebar-toggle, .ed-workspace-page #workspace-sidebar-close { border-color: #64748b; }
+[data-bs-theme="dark"] .ed-workspace-page #workspace-sidebar-toggle, [data-bs-theme="dark"] .ed-workspace-page #workspace-sidebar-close { border-color: #94a3b8; }

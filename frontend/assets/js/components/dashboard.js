@@ -1,3 +1,7 @@
+import { createDemoDashboardProvider } from "../modules/workspace/dashboard-provider.js";
+import { createDashboardLoadController } from "../modules/workspace/dashboard-load-controller.js";
+import { getCalendarController } from "../modules/workspace/calendar-controller.js";
+import { initializeDashboardContent } from "./dashboard-content.js";
 /**
  * EmpresaD1 - Employee Dashboard Component
  * F4-C05-F04-B
@@ -229,6 +233,7 @@ export function createDashboardPanel(id) {
     );
 
     title.id = titleId;
+    title.tabIndex = -1;
 
     header.append(icon, title);
 
@@ -266,6 +271,19 @@ function createDashboardGroup(
     return group;
 }
 
+function createNotificationsPanel() {
+    const panel = createElement("section", "ed-dashboard-panel ed-dashboard-notifications-list");
+    panel.id = "dashboard-notifications-list";
+    panel.setAttribute("aria-labelledby", "dashboard-notifications-list-title");
+    const title = createElement("h2", "", "Notificaciones recientes");
+    title.id = "dashboard-notifications-list-title";
+    title.tabIndex = -1;
+    const body = createElement("div", "ed-dashboard-panel-body");
+    body.dataset.dashboardPanel = "notifications-list";
+    panel.append(title, body);
+    return panel;
+}
+
 export function createEmployeeDashboard(
     model = createDashboardViewModel()
 ) {
@@ -286,6 +304,8 @@ export function createEmployeeDashboard(
                 "active-incidents"
             ]
         ),
+
+        createNotificationsPanel(),
 
         createDashboardGroup(
             "ed-dashboard-grid",
@@ -309,7 +329,10 @@ export function createEmployeeDashboard(
     return dashboard;
 }
 
-export function mountEmployeeDashboard(
+const mountedDashboards = new WeakMap();
+const dashboardInstances = new WeakMap();
+
+export function renderEmployeeDashboard(
     model,
     data = createDemoDashboardData()
 ) {
@@ -324,6 +347,9 @@ export function mountEmployeeDashboard(
         return false;
     }
 
+    const old = mountedDashboards.get(container);
+    const priorState = old?.calendar?.getState() ?? old?.calendarState ?? null;
+    const focused = old?.calendarTarget?.contains(document.activeElement) ? { date: document.activeElement?.dataset?.calendarDate, action: document.activeElement?.dataset?.calendarAction } : null;
     const dashboard =
         createEmployeeDashboard(viewModel);
 
@@ -337,17 +363,78 @@ export function mountEmployeeDashboard(
         return false;
     }
 
-    const calendarMounted =
-        renderEmployeeCalendar(
-            dashboard,
-            data
-        );
+    const calendarMounted = data.shifts === null
+        ? (() => { const target = dashboard.querySelector('[data-dashboard-panel="calendar"]'); target.textContent = "Planificación laboral no disponible."; return true; })()
+        : renderEmployeeCalendar(dashboard, data, priorState);
 
     if (!calendarMounted) {
         return false;
     }
 
+    const content = initializeDashboardContent(dashboard, data, viewModel.summary);
+    if (!content) return false;
+    if (data.shifts === null || !data.referenceDate) {
+        const target = dashboard.querySelector('[data-dashboard-panel="next-shift"]');
+        target.textContent = "Información del próximo turno no disponible.";
+    }
+    const calendarTarget = dashboard.querySelector('[data-dashboard-panel="calendar"]');
+    const calendar = getCalendarController(calendarTarget);
+    old?.content?.destroy(); old?.calendar?.destroy();
     container.replaceChildren(dashboard);
-
+    mountedDashboards.set(container, { content, calendar, calendarTarget, calendarState: priorState, source: data.source });
+    if (focused?.date) calendarTarget.querySelector(`[data-calendar-date="${focused.date}"]`)?.focus();
+    else if (focused?.action) calendarTarget.querySelector(`[data-calendar-action="${focused.action}"]`)?.focus();
     return true;
+}
+
+
+export function mountEmployeeDashboard(model, data) {
+    if (arguments.length) return renderEmployeeDashboard(model, data);
+    const container = document.getElementById('employee-dashboard');
+    if (!container) return false;
+    startEmployeeDashboard(container, createDemoDashboardProvider());
+    return true;
+}
+
+export function startEmployeeDashboard(container, provider) {
+    dashboardInstances.get(container)?.destroy();
+    const status = document.createElement('section');
+    status.className = 'ed-dashboard-load-status';
+    status.setAttribute('aria-live', 'polite');
+    const messages = {
+        initializing: 'Inicializando Dashboard…', loading: 'Cargando Dashboard…',
+        available: 'Dashboard disponible.', empty: 'No hay registros disponibles.',
+        partial: 'Información parcialmente disponible; algunos datos no están disponibles.',
+        error: 'No se pudo cargar el Dashboard.', offline: 'Sin conexión confirmada.',
+        'simulated-offline': 'Desconexión simulada de demostración; no indica un fallo real de red.'
+    };
+    let controller;
+    function update(state) {
+        if (['available', 'empty', 'partial'].includes(state.status)) {
+            const view = createDashboardViewModel(state.data);
+            const d = state.data;
+            if (!d.notifications || d.notifications.some(item => typeof item.read !== 'boolean')) view.summary.unreadNotifications = null;
+            if (!d.documents || d.documents.some(item => typeof item.acknowledged !== 'boolean')) view.summary.pendingDocuments = null;
+            if (!d.incidents || d.incidents.some(item => !['open','assigned','in_progress','resolved','closed'].includes(item.status))) view.summary.activeIncidents = null;
+            renderEmployeeDashboard(view, d);
+        }
+        status.replaceChildren();
+        const message = document.createElement('p'); message.textContent = messages[state.status]; status.append(message);
+        if (['error', 'offline', 'simulated-offline', 'partial'].includes(state.status)) {
+            const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'Reintentar'; retry.className = 'ed-dashboard-action';
+            retry.addEventListener('click', () => controller.load()); status.append(retry);
+        }
+        if (state.data) { const source = document.createElement('p'); source.textContent = 'Origen de datos: ' + state.data.source; status.append(source); }
+        container.prepend(status);
+    }
+    controller = createDashboardLoadController({ provider, onChange: update });
+    const instance = { load: () => controller.load(), getState: () => controller.getState(), destroy() {
+        controller.destroy();
+        const mounted = mountedDashboards.get(container); mounted?.content?.destroy(); mounted?.calendar?.destroy(); mountedDashboards.delete(container);
+        status.remove(); if (dashboardInstances.get(container) === instance) dashboardInstances.delete(container);
+    } };
+    dashboardInstances.set(container, instance);
+    update({ status: 'initializing', data: null });
+    controller.load();
+    return instance;
 }

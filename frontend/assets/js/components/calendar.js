@@ -1,3 +1,5 @@
+import { initializeCalendarController } from "../modules/workspace/calendar-controller.js";
+import { getCalendarDetails } from "../modules/workspace/calendar-state.js";
 /**
  * EmpresaD1 - Employee Calendar Component
  * F4-C05-F04-D02
@@ -91,6 +93,8 @@ export function getCalendarDayLabel(cell) {
         presentation.label
     ];
 
+    if (cell.hasIncompleteAssignments) parts[1] = "Asignación con datos incompletos";
+
     if (cell.isOvernight) {
         parts.push("Finaliza al día siguiente");
     }
@@ -127,7 +131,7 @@ export function createCalendarViewModel(data = {}) {
     });
 }
 
-export function createCalendarHeader(model) {
+export function createCalendarHeader(model, interactive = false) {
     const header = createElement(
         "div",
         "ed-calendar-header"
@@ -139,7 +143,20 @@ export function createCalendarHeader(model) {
         model.title
     );
 
-    header.append(title);
+    if (interactive) {
+        const previous = createElement("button", "ed-calendar-control", "‹");
+        previous.type = "button"; previous.dataset.calendarAction = "previous";
+        previous.setAttribute("aria-label", "Mes anterior");
+        previous.disabled = model.year === 1900 && model.month === 1;
+        const next = createElement("button", "ed-calendar-control", "›");
+        next.type = "button"; next.dataset.calendarAction = "next";
+        next.setAttribute("aria-label", "Mes siguiente");
+        next.disabled = model.year === 2100 && model.month === 12;
+        title.setAttribute("aria-live", "polite");
+        const reference = createElement("button", "ed-calendar-control", "Fecha de referencia");
+        reference.type = "button"; reference.dataset.calendarAction = "reference";
+        header.append(previous, title, next, reference);
+    } else header.append(title);
 
     return header;
 }
@@ -165,7 +182,7 @@ export function createCalendarWeekday(label) {
     return cell;
 }
 
-export function createCalendarDayCell(cell) {
+export function createCalendarDayCell(cell, state = null) {
     const tableCell = createElement(
         "td",
         "ed-calendar-cell"
@@ -183,11 +200,17 @@ export function createCalendarDayCell(cell) {
         getCalendarShiftPresentation(cell.type);
 
     const day = createElement(
-        "div",
+        state ? "button" : "div",
         "ed-calendar-day"
     );
 
     day.dataset.calendarDate = cell.date;
+    if (state) {
+        day.type = "button";
+        day.tabIndex = cell.date === state.focusDate ? 0 : -1;
+        day.setAttribute("aria-pressed", String(cell.date === state.selectedDate));
+        if (cell.date === state.selectedDate) day.classList.add("ed-calendar-selected");
+    }
     day.dataset.shiftType = presentation.type;
 
     if (cell.isReferenceDate) {
@@ -243,7 +266,7 @@ export function createCalendarDayCell(cell) {
     return tableCell;
 }
 
-export function createCalendarTable(model) {
+export function createCalendarTable(model, state = null) {
     const table = createElement(
         "table",
         "ed-calendar-table"
@@ -279,7 +302,7 @@ export function createCalendarTable(model) {
             .slice(index, index + 7)
             .forEach(cell => {
                 row.append(
-                    createCalendarDayCell(cell)
+                    createCalendarDayCell(cell, state)
                 );
             });
 
@@ -291,7 +314,42 @@ export function createCalendarTable(model) {
     return table;
 }
 
-export function createCalendarComponent(model) {
+export function createCalendarDetail(state, shifts) {
+    const section = createElement("section", "ed-calendar-detail");
+    section.setAttribute("aria-live", "polite");
+    const date = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(state.selectedDate + "T00:00:00Z"));
+    section.append(createElement("h4", "", date));
+    const details = getCalendarDetails(shifts, state.selectedDate);
+    if (!details.length) section.append(createElement("p", "", "Sin asignar"));
+    for (const detail of details) {
+        const item = createElement("div", "ed-calendar-assignment");
+        item.append(createElement("strong", "", detail.label));
+        if (detail.start || detail.end || detail.incomplete) {
+            item.append(createElement("p", "", "Inicio: " + (detail.start ?? "No disponible") + " · Finalización: " + (detail.end ?? "No disponible") + (detail.overnight ? " (día siguiente)" : "")));
+            item.append(createElement("p", "", detail.duration === null ? "Duración programada nominal: no disponible" : "Duración programada nominal: " + Math.floor(detail.duration / 60) + " h " + detail.duration % 60 + " min"));
+        }
+        if (detail.incomplete) item.append(createElement("p", "", "Datos incompletos o no válidos"));
+        section.append(item);
+    }
+    section.append(createElement("p", "ed-calendar-note", "La duración programada no representa horas efectivamente trabajadas."));
+    return section;
+}
+
+export function createCalendarLegend() {
+    const section = createElement("section", "ed-calendar-legend");
+    section.setAttribute("aria-label", "Leyenda del calendario");
+    section.append(createElement("h4", "", "Leyenda"));
+    const list = createElement("ul");
+    Object.entries(CALENDAR_PRESENTATION).forEach(([type, item]) => {
+        const entry = createElement("li", "", (item.abbreviation ? item.abbreviation + ": " : "") + item.label);
+        entry.dataset.shiftType = type;
+        list.append(entry);
+    });
+    section.append(list);
+    return section;
+}
+
+export function createCalendarComponent(model, state = null, shifts = []) {
     const calendar = createElement(
         "div",
         "ed-calendar"
@@ -310,16 +368,18 @@ export function createCalendarComponent(model) {
     }
 
     calendar.append(
-        createCalendarHeader(model),
-        createCalendarTable(model)
+        createCalendarHeader(model, Boolean(state)),
+        createCalendarTable(model, state)
     );
 
+    if (state) calendar.append(createCalendarDetail(state, shifts), createCalendarLegend());
     return calendar;
 }
 
 export function renderEmployeeCalendar(
     container,
-    data
+    data,
+    previousState = null
 ) {
     if (!container) {
         return false;
@@ -335,9 +395,8 @@ export function renderEmployeeCalendar(
 
     const model = createCalendarViewModel(data);
 
-    target.replaceChildren(
-        createCalendarComponent(model)
-    );
+    if (model && initializeCalendarController(target, data, previousState)) return true;
+    target.replaceChildren(createCalendarComponent(model));
 
     return true;
 }

@@ -200,3 +200,26 @@
         font-size: 0.625rem;
     }
 }
+.ed-calendar-header { flex-wrap: wrap; }
+.ed-calendar-control { border: 1px solid var(--bs-border-color); border-radius: .375rem; background: var(--bs-body-bg); color: var(--bs-body-color); padding: .35rem .65rem; }
+.ed-calendar-control:disabled { opacity: .6; }
+.ed-calendar-day { width: 100%; cursor: pointer; }
+.ed-calendar-day.ed-calendar-selected { outline: 3px solid var(--bs-body-color); outline-offset: -4px; }
+.ed-calendar-day:focus-visible, .ed-calendar-control:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; position: relative; z-index: 1; }
+[data-bs-theme="dark"] .ed-calendar-day:focus-visible, [data-bs-theme="dark"] .ed-calendar-control:focus-visible { outline-color: #fff; }
+.ed-calendar-detail, .ed-calendar-legend { border-top: 1px solid var(--bs-border-color); padding-top: .75rem; overflow-wrap: anywhere; }
+.ed-calendar-detail h4, .ed-calendar-legend h4 { font-size: .95rem; }
+.ed-calendar-detail p { margin: .25rem 0; }
+.ed-calendar-assignment { margin-bottom: .75rem; }
+.ed-calendar-note { font-size: .8rem; }
+.ed-calendar-legend ul { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
+.ed-calendar-legend li { border: 1px solid currentColor; border-radius: .3rem; padding: .2rem .4rem; }
+.ed-calendar-legend [data-shift-type="morning"] { background: var(--ed-calendar-morning-bg); color: var(--ed-calendar-morning-text); }
+.ed-calendar-legend [data-shift-type="afternoon"] { background: var(--ed-calendar-afternoon-bg); color: var(--ed-calendar-afternoon-text); }
+.ed-calendar-legend [data-shift-type="night"] { background: var(--ed-calendar-night-bg); color: var(--ed-calendar-night-text); }
+.ed-calendar-legend [data-shift-type="rest"] { background: var(--ed-calendar-rest-bg); color: var(--ed-calendar-rest-text); }
+.ed-calendar-legend [data-shift-type="vacation"] { background: var(--ed-calendar-vacation-bg); color: var(--ed-calendar-vacation-text); }
+@media (prefers-reduced-motion: reduce) { .ed-calendar * { transition: none; animation: none; } }
+
+.ed-calendar-control { border-color: #64748b; }
+[data-bs-theme="dark"] .ed-calendar-control { border-color: #94a3b8; }
