@@ -69,7 +69,7 @@ test("Dashboard is available", () => {
 
 test("Pending modules remain unavailable", () => {
     getWorkspaceShellNavigation()
-        .filter(item => item.id !== "dashboard")
+        .filter(item => !['dashboard', 'incidents'].includes(item.id))
         .forEach(item => {
             assert.equal(item.available, false);
         });
@@ -77,7 +77,7 @@ test("Pending modules remain unavailable", () => {
 
 test("Unavailable routes cannot become active", () => {
     const items = getWorkspaceShellNavigation(
-        WORKSPACE_ROUTES.INCIDENTS
+        WORKSPACE_ROUTES.DOCUMENTS
     );
 
     assert.equal(

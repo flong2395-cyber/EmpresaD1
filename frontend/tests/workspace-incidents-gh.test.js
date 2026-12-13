@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createDemoIncidentsProvider } from '../assets/js/modules/workspace/incidents-provider.js';
+import { createIncidentsController } from '../assets/js/modules/workspace/incidents-controller.js';
+import { DEMO_PROFILES, canIncident, validateDemoFiles, ATTACHMENT_LIMITS, transitionCapability } from '../assets/js/modules/workspace/incidents-capabilities.js';
+const file=(name='foto.png',type='image/png',size=100,lastModified=1)=>({name,type,size,lastModified});
+test('Capacidades niegan por defecto y limitan ámbito y operaciones de perfil',()=>{
+ assert.equal(canIncident(null,'incidents.view_incident'),false);assert.equal(canIncident(DEMO_PROFILES.employee,'incidents.assign'),false);assert.equal(canIncident(DEMO_PROFILES.supervisor,'incidents.assign',{department:'Mantenimiento'}),false);assert.equal(canIncident(DEMO_PROFILES.supervisor,'incidents.assign',{department:'Producción'}),true);assert.equal(canIncident(DEMO_PROFILES.auditor,'incidents.comment',{department:'Producción'}),false);assert.equal(canIncident(DEMO_PROFILES.administrator,'inventada'),false);assert.equal(transitionCapability('resolved','in_progress'),'incidents.reopen');
+});
+test('Responsables múltiples, principal, coherencia, historial y transiciones',async()=>{
+ const p=createDemoIncidentsProvider({profile:'administrator'}), items=(await p.load()).incidents, item=items.find(i=>i.status==='open'&&i.department==='Producción');
+ await assert.rejects(p.setAssignees(item.id,{assignees:['Responsable demo A','Responsable demo A'],primary:'Responsable demo A'}));await assert.rejects(p.setAssignees(item.id,{assignees:['Responsable demo C'],primary:'Responsable demo C'}));await assert.rejects(p.setAssignees(item.id,{assignees:['Responsable demo A'],primary:''}));
+ let next=await p.setAssignees(item.id,{assignees:['Responsable demo A','Responsable demo B'],primary:'Responsable demo B'});assert.equal(next.primaryAssignee,'Responsable demo B');assert.equal(next.events.at(-1).type,'assignees');next=await p.transition(item.id,{to:'assigned'});await assert.rejects(p.setAssignees(item.id,{assignees:[],primary:''}));next=await p.setAssignees(item.id,{assignees:['Responsable demo A'],primary:'Responsable demo A'});assert.equal(next.assignees.length,1);assert.equal(next.events.length,3);
+});
+test('Archivos comprueban tipo, tamaño, duplicados y límites',()=>{
+ assert.equal(validateDemoFiles([file()],[]),null);assert.match(validateDemoFiles([file('a.svg','image/svg+xml')],[]),/no permitido/);assert.match(validateDemoFiles([file('a.png','application/pdf')],[]),/no permitido/);assert.match(validateDemoFiles([file('a.png','image/png',ATTACHMENT_LIMITS.perFile+1)],[]),/25 MB/);assert.match(validateDemoFiles([file(),file()],[]),/duplicado/);assert.match(validateDemoFiles(Array.from({length:6},(_,i)=>file(i+'.png')),[]),/5 archivos/);assert.match(validateDemoFiles([file('a.png','image/png',25000000),file('b.png','image/png',25000000),file('c.png','image/png',3000000)],[]),/50 MB/);
+});
+test('Adjuntos son temporales, registran historial y liberan referencias',async()=>{
+ const p=createDemoIncidentsProvider({profile:'administrator'}), item=(await p.load()).incidents[0], a=file();let next=await p.addAttachments(item.id,[a]);const id=next.attachments[0].id;assert.equal(p.getAttachment(id),a);await assert.rejects(p.addAttachments(item.id,[a]),/duplicado/);next=await p.removeAttachment(item.id,id);assert.equal(next.attachments.length,0);assert.equal(p.getAttachment(id),null);assert.deepEqual(next.events.map(e=>e.type),['attachments_added','attachment_removed']);next=await p.addAttachments(item.id,[a]);const id2=next.attachments[0].id;p.destroy();assert.equal(p.getAttachment(id2),null);await assert.rejects(p.addAttachments(item.id,[a]));
+});
+test('Controlador sincroniza recursos y conserva contexto',async()=>{
+ const p=createDemoIncidentsProvider({profile:'administrator'}),c=createIncidentsController(p,()=>{});await c.load();c.setView('kanban');c.setFilter('query','demo');c.setPage(2);const item=c.getState().data.incidents.find(i=>i.status==='open'&&i.department==='Producción');c.openDetail(item.id);await c.setAssignees(item.id,{assignees:['Responsable demo A'],primary:'Responsable demo A'});await c.addAttachments(item.id,[file()]);const state=c.getState(),updated=state.data.incidents.find(i=>i.id===item.id);assert.equal(updated.attachments.length,1);assert.equal(updated.primaryAssignee,'Responsable demo A');assert.equal(state.detailId,item.id);assert.equal(state.view,'kanban');assert.equal(state.filters.query,'demo');assert.equal(state.page,2);c.destroy();
+});

@@ -123,17 +123,17 @@ test("Rejects authentication destinations", () => {
     );
 });
 
-test("Dashboard is the only available route", () => {
+test("Dashboard and incidents are the available routes", () => {
     assert.deepEqual(
         getAvailableWorkspaceRoutes(),
-        [WORKSPACE_ROUTES.DASHBOARD]
+        [WORKSPACE_ROUTES.DASHBOARD, WORKSPACE_ROUTES.INCIDENTS]
     );
 });
 
 test("Other planned routes remain unavailable", () => {
     Object.values(WORKSPACE_ROUTES)
         .filter(route => (
-            route !== WORKSPACE_ROUTES.DASHBOARD
+            route !== WORKSPACE_ROUTES.DASHBOARD && route !== WORKSPACE_ROUTES.INCIDENTS
         ))
         .forEach(route => {
             assert.equal(
@@ -153,7 +153,7 @@ test("Only available destinations resolve", () => {
 
     assert.equal(
         resolveWorkspaceRoute(
-            WORKSPACE_ROUTES.INCIDENTS
+            WORKSPACE_ROUTES.DOCUMENTS
         ),
         null
     );
@@ -162,11 +162,11 @@ test("Only available destinations resolve", () => {
 test("Available route lists are independent", () => {
     const routes = getAvailableWorkspaceRoutes();
 
-    routes.push(WORKSPACE_ROUTES.INCIDENTS);
+    routes.push(WORKSPACE_ROUTES.DOCUMENTS);
 
     assert.deepEqual(
         getAvailableWorkspaceRoutes(),
-        [WORKSPACE_ROUTES.DASHBOARD]
+        [WORKSPACE_ROUTES.DASHBOARD, WORKSPACE_ROUTES.INCIDENTS]
     );
 });
 
