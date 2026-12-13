@@ -1,0 +1,60 @@
+
+/* EmpresaD1 — Responsive Layout */
+
+@media (max-width: 991.98px) {
+    .ed-app-shell {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ed-sidebar {
+        position: static;
+        height: auto;
+        max-height: none;
+        border-right: 0;
+        border-bottom: 1px solid var(--ed-border);
+    }
+
+    .ed-app-header {
+        padding-inline: var(--ed-space-4);
+    }
+
+    .ed-app-content {
+        padding: var(--ed-space-4);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ed-container {
+        padding-inline: var(--ed-space-4);
+    }
+
+    .ed-section {
+        padding-block: var(--ed-space-8);
+    }
+
+    .ed-page-header {
+        margin-bottom: var(--ed-space-6);
+    }
+
+    .ed-grid {
+        gap: var(--ed-space-4);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ed-auth-layout {
+        padding: var(--ed-space-4);
+    }
+
+    .ed-app-content {
+        padding: var(--ed-space-3);
+    }
+
+    .ed-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ed-mobile-full {
+        width: 100%;
+    }
+}

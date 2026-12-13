@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+
+    <meta name="description"
+          content="Estado de acceso denegado del portal corporativo.">
+
+    <title>Acceso denegado | Empresa S.L.</title>
+
+    <link rel="icon"
+          href="/assets/images/brand/logo.svg"
+          type="image/svg+xml">
+
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/auth.css">
+</head>
+
+<body class="ed-auth-page"
+      data-access-status="ACCESS_DENIED">
+
+    <a class="ed-skip-link" href="#main-content">
+        Saltar al contenido
+    </a>
+
+    <header class="ed-auth-topbar">
+
+        <a href="/public/index.html"
+           class="text-decoration-none">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Web corporativa
+
+        </a>
+
+        <button id="theme-toggle"
+                type="button"
+                class="btn btn-outline-secondary"
+                aria-pressed="false">
+
+            <i class="bi bi-moon"
+               aria-hidden="true"></i>
+
+            Cambiar tema
+
+        </button>
+
+    </header>
+
+    <main id="main-content"
+          class="ed-auth-layout"
+          tabindex="-1">
+
+        <section class="ed-auth-card"
+                 aria-labelledby="access-status-title">
+
+            <div class="ed-auth-brand">
+
+                <img src="/assets/images/brand/logo.svg"
+                     alt=""
+                     width="64"
+                     height="64">
+
+                <span class="ed-auth-brand-name">
+                    Empresa S.L.
+                </span>
+
+            </div>
+
+            <div class="alert alert-info small" role="note">
+
+                Interfaz de demostración.
+                No se han consultado ni modificado
+                permisos reales.
+
+            </div>
+
+            <div id="access-status-content"
+                 class="ed-access-status">
+
+                <div class="ed-access-status-icon"
+                     aria-hidden="true">
+
+                    <i id="access-status-icon"
+                       class="bi bi-shield-exclamation"></i>
+
+                </div>
+
+                <span id="access-status-code"
+                      class="ed-access-status-code">
+
+                    ACCESS_DENIED
+
+                </span>
+
+                <h1 id="access-status-title"
+                    class="ed-access-status-title"
+                    tabindex="-1">
+
+                    Acceso denegado
+
+                </h1>
+
+                <p id="access-status-description"
+                   class="ed-access-status-description">
+
+                    No dispones de los permisos necesarios
+                    para acceder a este recurso.
+
+                </p>
+
+                <div class="ed-access-status-notice">
+
+                    <i class="bi bi-info-circle"
+                       aria-hidden="true"></i>
+
+                    <p id="access-status-notice">
+
+                        Si necesitas acceso, contacta con
+                        el responsable autorizado de tu
+                        organización. Los permisos no
+                        pueden modificarse desde esta página.
+
+                    </p>
+
+                </div>
+
+                <div class="ed-access-status-actions">
+
+                    <a id="access-status-primary"
+                       href="/auth/login.html"
+                       class="btn btn-primary">
+
+                        Ir al inicio de sesión
+
+                    </a>
+
+                    <a id="access-status-secondary"
+                       href="/public/index.html"
+                       class="btn btn-outline-secondary">
+
+                        Volver a la web corporativa
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="ed-auth-security">
+
+                <i class="bi bi-shield-check"
+                   aria-hidden="true"></i>
+
+                <span>
+                    Seguridad y control de acceso
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="ed-auth-footer">
+
+        <p class="mb-2">
+            © 2026 Empresa S.L.
+        </p>
+
+        <a href="/public/privacy.html">
+            Privacidad
+        </a>
+
+        <span aria-hidden="true"> · </span>
+
+        <a href="/public/accessibility.html">
+            Accesibilidad
+        </a>
+
+    </footer>
+
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script type="module"
+            src="/assets/js/components/theme.js"></script>
+
+    <script type="module"
+            src="/assets/js/pages/auth/access-status.js"></script>
+
+</body>
+</html>

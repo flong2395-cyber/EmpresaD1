@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="description"
+          content="Configuración del autenticador corporativo.">
+
+    <title>Configurar autenticador | Empresa S.L.</title>
+
+    <link rel="icon"
+          href="/assets/images/brand/logo.svg"
+          type="image/svg+xml">
+
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/auth.css">
+</head>
+
+<body class="ed-auth-page">
+
+    <a class="ed-skip-link" href="#main-content">
+        Saltar al contenido
+    </a>
+
+    <header class="ed-auth-topbar">
+
+        <a href="/auth/login.html"
+           class="text-decoration-none">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver al inicio de sesión
+
+        </a>
+
+        <button id="theme-toggle"
+                type="button"
+                class="btn btn-outline-secondary"
+                aria-pressed="false">
+
+            <i class="bi bi-moon"
+               aria-hidden="true"></i>
+
+            Cambiar tema
+
+        </button>
+
+    </header>
+
+    <main id="main-content"
+          class="ed-auth-layout"
+          tabindex="-1">
+
+        <section class="ed-auth-card ed-auth-card-wide"
+                 aria-labelledby="setup-title">
+
+            <div class="ed-auth-brand">
+
+                <img src="/assets/images/brand/logo.svg"
+                     alt=""
+                     width="64"
+                     height="64">
+
+                <span class="ed-auth-brand-name">
+                    Empresa S.L.
+                </span>
+
+            </div>
+
+            <div class="ed-auth-icon"
+                 aria-hidden="true">
+
+                <i class="bi bi-shield-lock"></i>
+
+            </div>
+
+            <div class="ed-auth-heading">
+
+                <h1 id="setup-title">
+                    Protege tu cuenta
+                </h1>
+
+                <p>
+                    Configura la verificación en dos pasos
+                    para acceder al portal corporativo.
+                </p>
+
+            </div>
+
+            <div class="alert alert-info small" role="note">
+
+                Interfaz de demostración.
+                No se generan claves reales ni se vinculan
+                aplicaciones de autenticación.
+                Utiliza únicamente códigos ficticios.
+
+            </div>
+
+            <div class="ed-mfa-steps">
+
+                <!-- Step 1 -->
+
+                <section class="ed-mfa-step"
+                         aria-labelledby="step-one-title">
+
+                    <div class="ed-mfa-step-heading">
+
+                        <span class="ed-mfa-step-number"
+                              aria-hidden="true">1</span>
+
+                        <h2 id="step-one-title">
+                            Instala un autenticador
+                        </h2>
+
+                    </div>
+
+                    <p class="ed-auth-help">
+
+                        Utiliza una aplicación compatible
+                        con códigos temporales TOTP.
+
+                    </p>
+
+                    <ul class="ed-authenticator-list mb-0">
+
+                        <li class="ed-authenticator-item">
+
+                            <i class="bi bi-phone"
+                               aria-hidden="true"></i>
+
+                            <span>Microsoft Authenticator</span>
+
+                        </li>
+
+                        <li class="ed-authenticator-item">
+
+                            <i class="bi bi-shield-check"
+                               aria-hidden="true"></i>
+
+                            <span>Google Authenticator</span>
+
+                        </li>
+
+                        <li class="ed-authenticator-item">
+
+                            <i class="bi bi-key"
+                               aria-hidden="true"></i>
+
+                            <span>Otro autenticador TOTP</span>
+
+                        </li>
+
+                    </ul>
+
+                </section>
+
+                <!-- Step 2 -->
+
+                <section class="ed-mfa-step"
+                         aria-labelledby="step-two-title">
+
+                    <div class="ed-mfa-step-heading">
+
+                        <span class="ed-mfa-step-number"
+                              aria-hidden="true">2</span>
+
+                        <h2 id="step-two-title">
+                            Vincula tu cuenta
+                        </h2>
+
+                    </div>
+
+                    <p class="ed-auth-help">
+
+                        Cuando la autenticación esté habilitada,
+                        podrás añadir tu cuenta corporativa
+                        escaneando un código QR.
+
+                    </p>
+
+                    <div class="ed-mfa-qr-placeholder">
+
+                        <i class="bi bi-qr-code"
+                           aria-hidden="true"></i>
+
+                        <span>
+                            QR pendiente de activación.
+                            No escaneable.
+                        </span>
+
+                    </div>
+
+                    <button id="manual-toggle"
+                            type="button"
+                            class="btn btn-outline-secondary
+                                   ed-mfa-manual-toggle"
+                            aria-expanded="false"
+                            aria-controls="manual-panel"
+                            disabled>
+
+                        ¿No puedes escanear el código?
+
+                    </button>
+
+                    <div id="manual-panel"
+                         class="ed-mfa-manual-panel"
+                         hidden>
+
+                        <h3 class="h6">
+                            Configuración manual
+                        </h3>
+
+                        <dl class="mb-3">
+
+                            <dt>Emisor previsto</dt>
+                            <dd>EmpresaD1</dd>
+
+                            <dt>Cuenta</dt>
+                            <dd>Pendiente de identificación</dd>
+
+                            <dt>Tipo de código</dt>
+                            <dd>Basado en tiempo (TOTP)</dd>
+
+                            <dt>Clave de configuración</dt>
+                            <dd>No disponible en demostración</dd>
+
+                        </dl>
+
+                        <p class="ed-auth-help mb-0">
+
+                            La clave individual será generada
+                            por el servidor durante una sesión
+                            de configuración autorizada.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- Step 3 -->
+
+                <section class="ed-mfa-step"
+                         aria-labelledby="step-three-title">
+
+                    <div class="ed-mfa-step-heading">
+
+                        <span class="ed-mfa-step-number"
+                              aria-hidden="true">3</span>
+
+                        <h2 id="step-three-title">
+                            Confirma tu autenticador
+                        </h2>
+
+                    </div>
+
+                    <p class="ed-auth-help">
+
+                        Introduce un código ficticio de seis
+                        dígitos para probar esta interfaz.
+
+                    </p>
+
+                    <form id="setup-form"
+                          class="ed-auth-form"
+                          autocomplete="off"
+                          novalidate>
+
+                        <fieldset id="setup-fields"
+                                  class="border-0 p-0 m-0
+                                         ed-auth-form"
+                                  disabled>
+
+                            <div>
+
+                                <label for="setup-code"
+                                       class="form-label">
+
+                                    Código de confirmación
+
+                                </label>
+
+                                <input id="setup-code"
+                                       type="text"
+                                       inputmode="numeric"
+                                       autocomplete="off"
+                                       autocapitalize="off"
+                                       spellcheck="false"
+                                       maxlength="6"
+                                       pattern="[0-9]{6}"
+                                       class="form-control
+                                              ed-otp-input"
+                                       placeholder="000000"
+                                       aria-describedby="setup-error"
+                                       required>
+
+                                <div id="setup-error"
+                                     class="invalid-feedback">
+                                </div>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-primary
+                                           ed-auth-submit">
+
+                                Confirmar configuración
+
+                            </button>
+
+                        </fieldset>
+
+                        <div id="setup-feedback"
+                             class="alert alert-info mb-0"
+                             role="status"
+                             aria-live="polite"
+                             hidden>
+                        </div>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+            <noscript>
+
+                <p class="alert alert-warning mt-3">
+                    Esta interfaz requiere JavaScript.
+                </p>
+
+            </noscript>
+
+            <div class="ed-auth-security">
+
+                <i class="bi bi-shield-check"
+                   aria-hidden="true"></i>
+
+                <span>
+                    Configuración de seguridad corporativa
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="ed-auth-footer">
+
+        <p class="mb-2">
+            © 2026 Empresa S.L.
+        </p>
+
+        <a href="/public/privacy.html">
+            Privacidad
+        </a>
+
+        <span aria-hidden="true"> · </span>
+
+        <a href="/public/accessibility.html">
+            Accesibilidad
+        </a>
+
+    </footer>
+
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script type="module"
+            src="/assets/js/components/theme.js"></script>
+
+    <script type="module"
+            src="/assets/js/pages/auth/mfa-setup.js"></script>
+
+</body>
+</html>

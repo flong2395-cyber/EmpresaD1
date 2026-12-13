@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="description"
+          content="Códigos de recuperación corporativos.">
+
+    <title>Códigos de recuperación | Empresa S.L.</title>
+
+    <link rel="icon"
+          href="/assets/images/brand/logo.svg"
+          type="image/svg+xml">
+
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/auth.css">
+</head>
+
+<body class="ed-auth-page">
+
+    <a class="ed-skip-link" href="#main-content">
+        Saltar al contenido
+    </a>
+
+    <header class="ed-auth-topbar">
+
+        <a href="/auth/login.html"
+           class="text-decoration-none">
+
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+
+            Volver al inicio de sesión
+
+        </a>
+
+        <button id="theme-toggle"
+                type="button"
+                class="btn btn-outline-secondary"
+                aria-pressed="false">
+
+            <i class="bi bi-moon"
+               aria-hidden="true"></i>
+
+            Cambiar tema
+
+        </button>
+
+    </header>
+
+    <main id="main-content"
+          class="ed-auth-layout"
+          tabindex="-1">
+
+        <section class="ed-auth-card ed-auth-card-wide"
+                 aria-labelledby="recovery-title">
+
+            <div class="ed-auth-brand">
+
+                <img src="/assets/images/brand/logo.svg"
+                     alt=""
+                     width="64"
+                     height="64">
+
+                <span class="ed-auth-brand-name">
+                    Empresa S.L.
+                </span>
+
+            </div>
+
+            <div class="ed-auth-icon" aria-hidden="true">
+                <i class="bi bi-key"></i>
+            </div>
+
+            <div class="ed-auth-heading">
+
+                <h1 id="recovery-title">
+                    Códigos de recuperación
+                </h1>
+
+                <p>
+                    Conserva una alternativa de acceso
+                    si pierdes tu dispositivo autenticador.
+                </p>
+
+            </div>
+
+            <div class="alert alert-info small" role="note">
+
+                Interfaz de demostración.
+                Los códigos mostrados son ficticios
+                y no permiten acceder al sistema.
+
+            </div>
+
+            <div class="alert alert-warning
+                        ed-recovery-warning">
+
+                <i class="bi bi-exclamation-triangle"
+                   aria-hidden="true"></i>
+
+                <div>
+
+                    <strong>Guarda tus códigos de forma segura.</strong>
+
+                    <p class="small mb-0 mt-1">
+
+                        Cada código real será de un solo uso.
+                        No compartas tus códigos ni los guardes
+                        en ubicaciones públicas.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <section aria-labelledby="codes-title">
+
+                <div class="ed-recovery-heading mb-3">
+
+                    <h2 id="codes-title">
+                        Códigos de respaldo
+                    </h2>
+
+                    <button id="recovery-toggle"
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            aria-expanded="false"
+                            aria-controls="recovery-grid"
+                            disabled>
+
+                        Mostrar códigos
+
+                    </button>
+
+                </div>
+
+                <div id="recovery-grid"
+                     class="ed-recovery-grid"
+                     role="list"
+                     aria-label="Códigos de demostración">
+
+                </div>
+
+                <p id="recovery-count"
+                   class="ed-auth-help text-center mt-3">
+
+                    Códigos ficticios de recuperación
+
+                </p>
+
+                <div class="ed-recovery-actions">
+
+                    <button id="recovery-copy"
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            disabled>
+
+                        <i class="bi bi-copy"
+                           aria-hidden="true"></i>
+
+                        Copiar
+
+                    </button>
+
+                    <button id="recovery-download"
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            disabled>
+
+                        <i class="bi bi-download"
+                           aria-hidden="true"></i>
+
+                        Descargar TXT
+
+                    </button>
+
+                </div>
+
+            </section>
+
+            <hr>
+
+            <div class="ed-recovery-confirmation">
+
+                <div class="form-check">
+
+                    <input id="recovery-confirmation"
+                           class="form-check-input"
+                           type="checkbox"
+                           autocomplete="off"
+                           disabled>
+
+                    <label class="form-check-label"
+                           for="recovery-confirmation">
+
+                        Confirmo que he guardado los códigos
+                        de demostración.
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <button id="recovery-continue"
+                    type="button"
+                    class="btn btn-primary ed-auth-submit w-100"
+                    disabled>
+
+                Continuar
+
+                <i class="bi bi-arrow-right"
+                   aria-hidden="true"></i>
+
+            </button>
+
+            <div id="recovery-feedback"
+                 class="alert alert-info mb-0"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
+            <noscript>
+
+                <p class="alert alert-warning mt-3">
+                    Esta interfaz requiere JavaScript.
+                </p>
+
+            </noscript>
+
+            <div class="ed-auth-security">
+
+                <i class="bi bi-shield-check"
+                   aria-hidden="true"></i>
+
+                <span>Recuperación segura de cuenta</span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="ed-auth-footer">
+
+        <p class="mb-2">
+            © 2026 Empresa S.L.
+        </p>
+
+        <a href="/public/privacy.html">
+            Privacidad
+        </a>
+
+        <span aria-hidden="true"> · </span>
+
+        <a href="/public/accessibility.html">
+            Accesibilidad
+        </a>
+
+    </footer>
+
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script type="module"
+            src="/assets/js/components/theme.js"></script>
+
+    <script type="module"
+            src="/assets/js/pages/auth/recovery-codes.js"></script>
+
+</body>
+</html>

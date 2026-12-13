@@ -1,0 +1,71 @@
+
+/* EmpresaD1 — Utility Classes */
+
+.ed-bg-surface {
+    background-color: var(--ed-surface);
+}
+
+.ed-bg-secondary {
+    background-color: var(--ed-surface-secondary);
+}
+
+.ed-bg-brand-soft {
+    background-color: var(--ed-action-soft);
+}
+
+.ed-border {
+    border: 1px solid var(--ed-border);
+}
+
+.ed-rounded {
+    border-radius: var(--ed-radius-lg);
+}
+
+.ed-shadow-sm {
+    box-shadow: var(--ed-shadow-sm);
+}
+
+.ed-shadow-md {
+    box-shadow: var(--ed-shadow-md);
+}
+
+.ed-shadow-lg {
+    box-shadow: var(--ed-shadow-lg);
+}
+
+.ed-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ed-space-4);
+}
+
+.ed-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ed-space-3);
+}
+
+.ed-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--ed-touch-target);
+    min-height: var(--ed-touch-target);
+}
+
+.ed-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--ed-radius-md);
+    background-color: var(--ed-action-soft);
+    color: var(--ed-action);
+    font-size: 1.25rem;
+}
+
+.ed-break-word {
+    overflow-wrap: anywhere;
+}

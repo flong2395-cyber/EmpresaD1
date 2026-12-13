@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Portal de empleo y oportunidades
+          profesionales de Empresa S.L.">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="theme-color" content="#c2410c">
+
+    <title>Trabaja con nosotros | Empresa S.L.</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="/assets/images/brand/logo.svg">
+
+    <link rel="stylesheet"
+          href="/assets/css/main.css">
+</head>
+
+<body class="ed-corporate">
+
+    <a class="ed-skip-link" href="#main-content">
+        Saltar al contenido principal
+    </a>
+
+    <div data-layout-header></div>
+
+    <main id="main-content" tabindex="-1">
+
+        <!-- Page introduction -->
+
+        <section class="ed-page-hero"
+                 aria-labelledby="page-title">
+
+            <div class="ed-container">
+
+                <div data-layout-breadcrumb></div>
+
+                <div class="ed-split-layout">
+
+                    <div class="ed-split-content">
+
+                        <span class="ed-eyebrow">
+                            Crece con nosotros
+                        </span>
+
+                        <h1 id="page-title">
+                            Construye tu futuro con nosotros.
+                        </h1>
+
+                        <p>
+                            Descubre oportunidades profesionales
+                            y forma parte de nuestro equipo.
+                        </p>
+
+                        <a href="#ofertas"
+                           class="btn btn-primary mt-4 px-4 py-3">
+
+                            Ver oportunidades
+
+                            <i class="bi bi-arrow-down ms-2"
+                               aria-hidden="true"></i>
+
+                        </a>
+
+                    </div>
+
+                    <div class="ed-company-media">
+
+                        <div class="ed-hero-placeholder">
+
+                            <i class="bi bi-people"
+                               aria-hidden="true"></i>
+
+                            <span>
+                                Fotografía del equipo pendiente
+                                de aprobación.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Job offers -->
+
+        <section id="ofertas"
+                 class="ed-corporate-section"
+                 aria-labelledby="jobs-title">
+
+            <div class="ed-container">
+
+                <h2 id="jobs-title"
+                    class="ed-section-title mb-4">
+                    Oportunidades profesionales
+                </h2>
+
+                <div class="alert alert-info">
+
+                    <i class="bi bi-info-circle me-2"
+                       aria-hidden="true"></i>
+
+                    Portal de demostración.
+                    Las ofertas son ficticias y no admiten
+                    candidaturas reales.
+
+                </div>
+
+                <!-- Search and filters -->
+
+                <div class="ed-careers-toolbar">
+
+                    <div class="ed-careers-search">
+
+                        <label for="job-search"
+                               class="form-label">
+                            Buscar ofertas
+                        </label>
+
+                        <input type="search"
+                               id="job-search"
+                               class="form-control"
+                               placeholder="Puesto o descripción..."
+                               maxlength="100"
+                               autocomplete="off">
+
+                    </div>
+
+                    <div>
+
+                        <label for="job-department"
+                               class="form-label">
+                            Departamento
+                        </label>
+
+                        <select id="job-department"
+                                class="form-select">
+
+                            <option value="all">
+                                Todos los departamentos
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div>
+
+                        <label for="job-schedule"
+                               class="form-label">
+                            Jornada
+                        </label>
+
+                        <select id="job-schedule"
+                                class="form-select">
+
+                            <option value="all">
+                                Todas las jornadas
+                            </option>
+
+                            <option value="full-time">
+                                Jornada completa
+                            </option>
+
+                            <option value="part-time">
+                                Jornada parcial
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- Results summary -->
+
+                <div class="ed-catalog-summary">
+
+                    <p id="jobs-count"
+                       class="ed-text-secondary mb-0"
+                       role="status"
+                       aria-live="polite"
+                       aria-atomic="true">
+
+                        Cargando ofertas...
+
+                    </p>
+
+                    <button type="button"
+                            id="jobs-reset"
+                            class="btn btn-outline-primary">
+
+                        Limpiar filtros
+
+                    </button>
+
+                </div>
+
+                <!-- Job cards -->
+
+                <div id="jobs-grid"
+                     class="ed-jobs-grid">
+                </div>
+
+                <!-- Empty state -->
+
+                <div id="jobs-empty"
+                     class="ed-catalog-empty"
+                     hidden>
+
+                    <i class="bi bi-search"
+                       aria-hidden="true"></i>
+
+                    <h3 class="h4">
+                        No se encontraron ofertas
+                    </h3>
+
+                    <p>
+                        Prueba otra búsqueda o modifica
+                        los filtros seleccionados.
+                    </p>
+
+                    <button type="button"
+                            id="jobs-empty-reset"
+                            class="btn btn-primary">
+
+                        Ver todas las ofertas
+
+                    </button>
+
+                </div>
+
+                <noscript>
+
+                    <p class="alert alert-warning mt-3">
+                        Activa JavaScript para consultar
+                        las oportunidades profesionales.
+                    </p>
+
+                </noscript>
+
+            </div>
+
+        </section>
+
+        <!-- People and corporate values -->
+
+        <section class="ed-corporate-section ed-bg-secondary"
+                 aria-labelledby="people-title">
+
+            <div class="ed-container">
+
+                <div class="ed-section-heading">
+
+                    <span class="ed-eyebrow">
+                        Las personas
+                    </span>
+
+                    <h2 id="people-title"
+                        class="ed-section-title">
+                        Nuestro compromiso con las personas
+                    </h2>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+
+                        <article class="ed-value-card">
+
+                            <div class="ed-icon-box">
+                                <i class="bi bi-people"
+                                   aria-hidden="true"></i>
+                            </div>
+
+                            <h3 class="h4">
+                                Trabajo en equipo
+                            </h3>
+
+                            <p>
+                                Colaboración y respeto
+                                en el entorno profesional.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <article class="ed-value-card">
+
+                            <div class="ed-icon-box">
+                                <i class="bi bi-mortarboard"
+                                   aria-hidden="true"></i>
+                            </div>
+
+                            <h3 class="h4">
+                                Desarrollo profesional
+                            </h3>
+
+                            <p>
+                                Una visión orientada al
+                                aprendizaje y la mejora.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <article class="ed-value-card">
+
+                            <div class="ed-icon-box">
+                                <i class="bi bi-shield-check"
+                                   aria-hidden="true"></i>
+                            </div>
+
+                            <h3 class="h4">
+                                Responsabilidad
+                            </h3>
+
+                            <p>
+                                Compromiso con las personas
+                                y el trabajo responsable.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Privacy notice -->
+
+        <section class="ed-corporate-section"
+                 aria-labelledby="privacy-title">
+
+            <div class="ed-container">
+
+                <div class="ed-section-heading mb-0">
+
+                    <h2 id="privacy-title"
+                        class="ed-section-title">
+                        Tu privacidad importa
+                    </h2>
+
+                    <p class="ed-section-description">
+                        Esta versión de desarrollo no recopila
+                        datos de candidatos ni permite adjuntar
+                        currículums.
+                    </p>
+
+                    <button type="button"
+                            id="theme-toggle"
+                            class="btn btn-outline-primary"
+                            aria-pressed="false">
+
+                        <i class="bi bi-moon-stars me-2"
+                           aria-hidden="true"></i>
+
+                        Tema oscuro
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div data-layout-footer></div>
+
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script type="module"
+            src="/assets/js/components/theme.js">
+    </script>
+
+    <script type="module"
+            src="/assets/js/pages/careers.js">
+    </script>
+
+</body>
+</html>

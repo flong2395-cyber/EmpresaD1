@@ -1,0 +1,134 @@
+/* EmpresaD1 - Authentication Demo Catalog */
+
+.ed-demo-page {
+    min-height: 100vh;
+}
+
+.ed-demo-header {
+    padding-block: 1rem;
+    background: var(--bs-body-bg);
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.ed-demo-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.ed-demo-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.ed-demo-brand img {
+    width: 44px;
+    height: 44px;
+}
+
+.ed-demo-main {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 3rem);
+}
+
+.ed-demo-heading {
+    margin-bottom: 2rem;
+}
+
+.ed-demo-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.ed-demo-filters .btn {
+    min-height: 44px;
+}
+
+.ed-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 250px), 1fr)
+    );
+    gap: 1.25rem;
+}
+
+.ed-demo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.875rem;
+    background: var(--bs-body-bg);
+}
+
+.ed-demo-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.ed-demo-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 0.75rem;
+    background: var(--bs-tertiary-bg);
+    color: var(--ed-action, #c2410c);
+    font-size: 1.5rem;
+}
+
+.ed-demo-reference {
+    color: var(--bs-secondary-color);
+    font-family: var(--bs-font-monospace);
+    font-size: 0.75rem;
+}
+
+.ed-demo-card h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.ed-demo-card p {
+    margin: 0;
+    color: var(--bs-secondary-color);
+    font-size: 0.875rem;
+}
+
+.ed-demo-card .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin-top: auto;
+}
+
+.ed-demo-footer {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-top: 1px solid var(--bs-border-color);
+    color: var(--bs-secondary-color);
+    text-align: center;
+    font-size: 0.875rem;
+}
+
+@media (max-width: 575.98px) {
+    .ed-demo-card {
+        padding: 1.25rem;
+    }
+
+    .ed-demo-filters .btn {
+        flex: 1 1 auto;
+    }
+}

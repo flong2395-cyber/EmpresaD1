@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Design System | EmpresaD1</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/main.css">
+</head>
+
+<body>
+
+    <a class="ed-skip-link" href="#main-content">
+        Saltar al contenido principal
+    </a>
+
+    <header class="ed-header">
+        <div class="ed-container py-3
+                    d-flex flex-wrap gap-3
+                    align-items-center
+                    justify-content-between">
+
+            <div class="d-flex align-items-center gap-3">
+                <div class="ed-icon-box">
+                    <i class="bi bi-grid-1x2-fill"
+                       aria-hidden="true"></i>
+                </div>
+
+                <div>
+                    <p class="fw-bold mb-0">EmpresaD1</p>
+                    <small class="ed-text-muted">
+                        Design System v0.1.0
+                    </small>
+                </div>
+            </div>
+
+            <button type="button"
+                    class="btn btn-outline-primary"
+                    id="theme-toggle"
+                    aria-pressed="false">
+                <i class="bi bi-moon-stars me-2"
+                   aria-hidden="true"></i>
+                Tema oscuro
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content"
+          class="ed-container ed-section"
+          tabindex="-1">
+
+        <div class="ed-page-header">
+            <p class="ed-text-brand fw-semibold mb-2">
+                SISTEMA DE DISEÑO
+            </p>
+
+            <h1 class="ed-page-title">
+                Identidad visual de EmpresaD1
+            </h1>
+
+            <p class="ed-page-description">
+                Catálogo de componentes, estilos y patrones
+                reutilizables de la plataforma empresarial.
+            </p>
+        </div>
+
+        <!-- Typography -->
+
+        <section class="mb-5"
+                 aria-labelledby="typography-title">
+
+            <h2 id="typography-title">01. Tipografía</h2>
+
+            <div class="card">
+                <div class="card-body p-4">
+                    <p class="h1">Encabezado principal</p>
+                    <p class="h2">Encabezado secundario</p>
+                    <p class="h3">Título de sección</p>
+                    <p class="h4">Título de componente</p>
+
+                    <p>
+                        Texto principal de la plataforma.
+                        Diseñado para ofrecer una lectura
+                        clara y profesional.
+                    </p>
+
+                    <p class="ed-text-secondary">
+                        Texto secundario de información.
+                    </p>
+
+                    <small class="ed-text-muted">
+                        Información complementaria.
+                    </small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buttons -->
+
+        <section class="mb-5"
+                 aria-labelledby="buttons-title">
+
+            <h2 id="buttons-title">02. Botones</h2>
+
+            <div class="card">
+                <div class="card-body p-4 ed-cluster">
+
+                    <button class="btn btn-primary"
+                            type="button">
+                        <i class="bi bi-plus-lg me-2"
+                           aria-hidden="true"></i>
+                        Acción principal
+                    </button>
+
+                    <button class="btn btn-outline-primary"
+                            type="button">
+                        Acción secundaria
+                    </button>
+
+                    <button class="btn btn-secondary"
+                            type="button">
+                        Alternativa
+                    </button>
+
+                    <button class="btn btn-danger"
+                            type="button">
+                        Eliminar
+                    </button>
+
+                    <button class="btn btn-primary"
+                            type="button" disabled>
+                        Deshabilitado
+                    </button>
+
+                </div>
+            </div>
+
+            <p class="ed-text-muted mt-2">
+                Botones de demostración sin acciones
+                empresariales asociadas.
+            </p>
+        </section>
+
+        <!-- Cards -->
+
+        <section class="mb-5"
+                 aria-labelledby="cards-title">
+
+            <h2 id="cards-title">03. Tarjetas</h2>
+
+            <div class="ed-grid">
+
+                <article class="card">
+                    <div class="card-body p-4">
+                        <div class="ed-icon-box mb-3">
+                            <i class="bi bi-clipboard-check"
+                               aria-hidden="true"></i>
+                        </div>
+
+                        <h3 class="h5">Incidencias</h3>
+
+                        <p class="ed-text-secondary mb-0">
+                            Gestión y seguimiento de
+                            incidencias operativas.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-body p-4">
+                        <div class="ed-icon-box mb-3">
+                            <i class="bi bi-tools"
+                               aria-hidden="true"></i>
+                        </div>
+
+                        <h3 class="h5">Mantenimiento</h3>
+
+                        <p class="ed-text-secondary mb-0">
+                            Control de equipos y órdenes
+                            de mantenimiento.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-body p-4">
+                        <div class="ed-icon-box mb-3">
+                            <i class="bi bi-folder2-open"
+                               aria-hidden="true"></i>
+                        </div>
+
+                        <h3 class="h5">Documentación</h3>
+
+                        <p class="ed-text-secondary mb-0">
+                            Organización y consulta
+                            de documentos corporativos.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Forms -->
+
+        <section class="mb-5"
+                 aria-labelledby="forms-title">
+
+            <h2 id="forms-title">04. Formularios</h2>
+
+            <div class="card">
+                <div class="card-body p-4">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label for="demo-name"
+                                   class="form-label">
+                                Nombre
+                            </label>
+
+                            <input type="text"
+                                   id="demo-name"
+                                   class="form-control"
+                                   placeholder="Nombre de ejemplo">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="demo-email"
+                                   class="form-label">
+                                Correo electrónico
+                            </label>
+
+                            <input type="email"
+                                   id="demo-email"
+                                   class="form-control"
+                                   placeholder="usuario@example.com">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="demo-department"
+                                   class="form-label">
+                                Departamento
+                            </label>
+
+                            <select id="demo-department"
+                                    class="form-select">
+                                <option value="">
+                                    Seleccionar departamento
+                                </option>
+                                <option>Producción</option>
+                                <option>Mantenimiento</option>
+                                <option>Administración</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label for="demo-description"
+                                   class="form-label">
+                                Descripción
+                            </label>
+
+                            <textarea id="demo-description"
+                                      class="form-control"
+                                      rows="4"
+                                      placeholder="Escribe una descripción">
+                            </textarea>
+                        </div>
+
+                    </div>
+
+                    <p class="form-text mt-3 mb-0">
+                        Campos de demostración.
+                        No se envían ni almacenan datos.
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback -->
+
+        <section class="mb-5"
+                 aria-labelledby="feedback-title">
+
+            <h2 id="feedback-title">05. Mensajes de estado</h2>
+
+            <div class="alert alert-success">
+                <i class="bi bi-check-circle me-2"
+                   aria-hidden="true"></i>
+                Ejemplo de operación completada.
+            </div>
+
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle me-2"
+                   aria-hidden="true"></i>
+                Ejemplo de advertencia.
+            </div>
+
+            <div class="alert alert-danger">
+                <i class="bi bi-x-circle me-2"
+                   aria-hidden="true"></i>
+                Ejemplo de error.
+            </div>
+
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle me-2"
+                   aria-hidden="true"></i>
+                Ejemplo de mensaje informativo.
+            </div>
+
+        </section>
+
+
+<!-- Interactive components -->
+
+<section class="mb-5"
+         aria-labelledby="interactive-title">
+
+    <h2 id="interactive-title">
+        06. Componentes interactivos
+    </h2>
+
+    <div class="card">
+        <div class="card-body p-4 ed-cluster">
+
+            <button type="button"
+                    class="btn btn-success"
+                    data-demo-toast="success">
+                Notificación de éxito
+            </button>
+
+            <button type="button"
+                    class="btn btn-warning"
+                    data-demo-toast="warning">
+                Advertencia
+            </button>
+
+            <button type="button"
+                    class="btn btn-danger"
+                    data-demo-toast="danger">
+                Notificación de error
+            </button>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    data-demo-toast="info">
+                Información
+            </button>
+
+            <button type="button"
+                    class="btn btn-outline-danger"
+                    id="demo-confirm">
+                Abrir confirmación
+            </button>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- Status indicators -->
+
+<section class="mb-5"
+         aria-labelledby="status-title">
+
+    <h2 id="status-title">07. Indicadores de estado</h2>
+
+    <div class="card">
+        <div class="card-body p-4 ed-cluster">
+
+            <span class="ed-status ed-status-success">
+                Completado
+            </span>
+
+            <span class="ed-status ed-status-warning">
+                Pendiente
+            </span>
+
+            <span class="ed-status ed-status-danger">
+                Error
+            </span>
+
+            <span class="ed-status ed-status-info">
+                En progreso
+            </span>
+
+            <span class="ed-status ed-status-neutral">
+                Inactivo
+            </span>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- Empty state -->
+
+<section class="mb-5"
+         aria-labelledby="empty-title">
+
+    <h2 id="empty-title">08. Estado vacío</h2>
+
+    <div class="card">
+        <div class="ed-empty-state">
+
+            <div class="ed-empty-state-icon">
+                <i class="bi bi-inbox"
+                   aria-hidden="true"></i>
+            </div>
+
+            <h3 class="h5 mb-0">No hay resultados</h3>
+
+            <p class="ed-empty-state-description mb-0">
+                Los registros aparecerán aquí cuando
+                estén disponibles.
+            </p>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- Loading state -->
+
+<section class="mb-5"
+         aria-labelledby="loading-title">
+
+    <h2 id="loading-title">09. Estado de carga</h2>
+
+    <div class="card">
+        <div class="ed-loading-state" role="status">
+
+            <span class="spinner-border"
+                  aria-hidden="true"></span>
+
+            <span>Ejemplo de carga de información...</span>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- Navigation components -->
+
+<section class="mb-5"
+         aria-labelledby="navigation-title">
+
+    <h2 id="navigation-title">
+        10. Navegación corporativa
+    </h2>
+
+    <div class="ed-border ed-rounded mb-4"
+         id="demo-public-header">
+    </div>
+
+    <h2>11. Navegación interna</h2>
+
+    <div class="card mb-4">
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <div class="col-lg-4"
+                     id="demo-sidebar">
+                </div>
+
+                <div class="col-lg-8">
+
+                    <div id="demo-breadcrumb"></div>
+
+                    <h3 class="h4">Panel de control</h3>
+
+                    <p class="ed-text-secondary">
+                        Demostración del layout interno.
+                        No existe una sesión autenticada.
+                    </p>
+
+                    <div class="alert alert-info">
+                        Los módulos protegidos permanecerán
+                        ocultos hasta disponer de una sesión
+                        y permisos válidos.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <h2>12. Pie de página</h2>
+
+    <div class="ed-border ed-rounded"
+         id="demo-footer">
+    </div>
+
+</section>
+
+    </main>
+
+    <footer class="ed-footer">
+        <div class="ed-container">
+            <small>
+                EmpresaD1 — Entorno de desarrollo.
+                Catálogo interno de componentes.
+            </small>
+        </div>
+    </footer>
+
+
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script type="module"
+        src="../assets/js/components/theme.js"></script>
+
+<script type="module"
+        src="../assets/js/pages/design-system.js"></script>
+
+
+</body>
+</html>

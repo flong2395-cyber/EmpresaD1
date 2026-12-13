@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Catálogo corporativo de productos
+          de panadería y alimentación profesional.">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta name="theme-color" content="#c2410c">
+
+    <title>Nuestros productos | Empresa S.L.</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="/assets/images/brand/logo.svg">
+
+    <link rel="stylesheet"
+          href="/assets/css/main.css">
+</head>
+
+<body class="ed-corporate">
+
+    <a class="ed-skip-link" href="#main-content">
+        Saltar al contenido principal
+    </a>
+
+    <div data-layout-header></div>
+
+    <main id="main-content" tabindex="-1">
+
+        <!-- Page introduction -->
+
+        <section class="ed-page-hero"
+                 aria-labelledby="page-title">
+
+            <div class="ed-container">
+
+                <div data-layout-breadcrumb></div>
+
+                <span class="ed-eyebrow">
+                    Nuestra actividad
+                </span>
+
+                <h1 id="page-title">
+                    Nuestros productos.
+                </h1>
+
+                <p>
+                    Soluciones de panadería y alimentación
+                    orientadas al sector profesional.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Product catalog -->
+
+        <section class="ed-corporate-section"
+                 aria-labelledby="catalog-title">
+
+            <div class="ed-container">
+
+                <h2 id="catalog-title"
+                    class="ed-section-title mb-4">
+                    Explora nuestro catálogo
+                </h2>
+
+                <div class="alert alert-info">
+
+                    <i class="bi bi-info-circle me-2"
+                       aria-hidden="true"></i>
+
+                    Catálogo de demostración.
+                    Los productos mostrados están pendientes
+                    de validación comercial.
+
+                </div>
+
+                <!-- Search and filters -->
+
+                <div class="ed-catalog-toolbar">
+
+                    <div>
+
+                        <label for="product-search"
+                               class="form-label">
+                            Buscar productos
+                        </label>
+
+                        <div class="ed-catalog-search">
+
+                            <i class="bi bi-search"
+                               aria-hidden="true"></i>
+
+                            <input type="search"
+                                   id="product-search"
+                                   class="form-control"
+                                   placeholder="Nombre o descripción..."
+                                   maxlength="100"
+                                   autocomplete="off">
+
+                        </div>
+
+                    </div>
+
+                    <div id="catalog-filters"
+                         class="ed-catalog-filters"
+                         role="group"
+                         aria-label="Filtrar por categoría">
+                    </div>
+
+                </div>
+
+                <!-- Results summary -->
+
+                <div class="ed-catalog-summary">
+
+                    <p id="catalog-count"
+                       class="ed-text-secondary mb-0"
+                       role="status"
+                       aria-live="polite"
+                       aria-atomic="true">
+
+                        Cargando catálogo...
+
+                    </p>
+
+                    <button type="button"
+                            id="catalog-reset"
+                            class="btn btn-outline-primary">
+
+                        Limpiar filtros
+
+                    </button>
+
+                </div>
+
+                <!-- Dynamic products -->
+
+                <div id="catalog-grid"
+                     class="ed-catalog-grid">
+                </div>
+
+                <!-- Empty state -->
+
+                <div id="catalog-empty"
+                     class="ed-catalog-empty"
+                     hidden>
+
+                    <i class="bi bi-search"
+                       aria-hidden="true"></i>
+
+                    <h3 class="h4">
+                        No se encontraron productos
+                    </h3>
+
+                    <p>
+                        Prueba otra búsqueda o selecciona
+                        una categoría diferente.
+                    </p>
+
+                    <button type="button"
+                            id="catalog-empty-reset"
+                            class="btn btn-primary">
+
+                        Ver todos los productos
+
+                    </button>
+
+                </div>
+
+                <noscript>
+
+                    <p class="alert alert-warning mt-3">
+                        Activa JavaScript para consultar
+                        el catálogo de productos.
+                    </p>
+
+                </noscript>
+
+            </div>
+
+        </section>
+
+        <!-- Professional contact -->
+
+        <section class="ed-corporate-cta text-center"
+                 aria-labelledby="contact-title">
+
+            <div class="ed-container">
+
+                <h2 id="contact-title"
+                    class="ed-section-title">
+
+                    Soluciones para tu empresa.
+
+                </h2>
+
+                <p>
+                    Conoce nuestra propuesta de productos
+                    y servicios para el sector profesional.
+                </p>
+
+                <a href="/public/contact.html"
+                   class="btn btn-light px-4 py-3">
+
+                    Contacto
+
+                    <i class="bi bi-arrow-right ms-2"
+                       aria-hidden="true"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Theme control -->
+
+        <div class="ed-container py-4 text-end">
+
+            <button type="button"
+                    id="theme-toggle"
+                    class="btn btn-outline-primary"
+                    aria-pressed="false">
+
+                <i class="bi bi-moon-stars me-2"
+                   aria-hidden="true"></i>
+
+                Tema oscuro
+
+            </button>
+
+        </div>
+
+    </main>
+
+    <div data-layout-footer></div>
+
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script type="module"
+            src="/assets/js/components/theme.js">
+    </script>
+
+    <script type="module"
+            src="/assets/js/pages/products.js">
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+
+/* EmpresaD1 — Global Layout */
+
+.ed-container {
+    width: 100%;
+    max-width: var(--ed-content-max-width);
+    margin-inline: auto;
+    padding-inline: var(--ed-space-6);
+}
+
+.ed-page {
+    min-height: 100vh;
+}
+
+.ed-section {
+    padding-block: var(--ed-space-12);
+}
+
+.ed-page-header {
+    margin-bottom: var(--ed-space-8);
+}
+
+.ed-header {
+    min-height: var(--ed-header-height);
+    background-color: var(--ed-header-background);
+    border-bottom: 1px solid var(--ed-border);
+}
+
+.ed-app-shell {
+    display: grid;
+    grid-template-columns: var(--ed-sidebar-width) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.ed-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background-color: var(--ed-sidebar-background);
+    color: var(--ed-sidebar-text);
+    border-right: 1px solid var(--ed-border);
+    z-index: var(--ed-z-sidebar);
+}
+
+.ed-app-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ed-app-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--ed-z-header);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--ed-header-height);
+    padding-inline: var(--ed-space-6);
+    background-color: var(--ed-header-background);
+    border-bottom: 1px solid var(--ed-border);
+}
+
+.ed-app-content {
+    flex: 1;
+    min-width: 0;
+    padding: var(--ed-space-6);
+}
+
+.ed-footer {
+    padding-block: var(--ed-space-6);
+    background-color: var(--ed-surface);
+    color: var(--ed-text-secondary);
+    border-top: 1px solid var(--ed-border);
+}
+
+.ed-auth-layout {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: var(--ed-space-6);
+}
+
+.ed-auth-card {
+    width: 100%;
+    max-width: 440px;
+}
+
+.ed-grid {
+    display: grid;
+    gap: var(--ed-space-6);
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 260px), 1fr)
+    );
+}

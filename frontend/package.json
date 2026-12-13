@@ -1,0 +1,17 @@
+{
+  "name": "empresad1-frontend",
+  "version": "0.1.0",
+  "description": "Frontend corporativo de EmpresaD1",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "bootstrap": "5.3.9",
+    "bootstrap-icons": "1.13.2"
+  }
+}

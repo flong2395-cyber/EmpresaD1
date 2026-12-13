@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description"
+          content="Acceso al portal corporativo de Empresa S.L.">
+
+    <title>Iniciar sesión | Empresa S.L.</title>
+
+    <link rel="icon"
+          href="/assets/images/brand/logo.svg"
+          type="image/svg+xml">
+
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/auth.css">
+</head>
+
+<body class="ed-auth-page">
+
+    <a class="ed-skip-link" href="#main-content">
+        Saltar al contenido
+    </a>
+
+    <header class="ed-auth-topbar">
+        <a href="/public/index.html"
+           class="text-decoration-none">
+            <i class="bi bi-arrow-left"
+               aria-hidden="true"></i>
+            Volver a la web corporativa
+        </a>
+
+        <button id="theme-toggle"
+                type="button"
+                class="btn btn-outline-secondary"
+                aria-pressed="false">
+            <i class="bi bi-moon"
+               aria-hidden="true"></i>
+            Cambiar tema
+        </button>
+    </header>
+
+    <main id="main-content"
+          class="ed-auth-layout"
+          tabindex="-1">
+
+        <section class="ed-auth-card"
+                 aria-labelledby="login-title">
+
+            <div class="ed-auth-brand">
+                <img src="/assets/images/brand/logo.svg"
+                     alt=""
+                     width="64"
+                     height="64">
+
+                <span class="ed-auth-brand-name">
+                    Empresa S.L.
+                </span>
+            </div>
+
+            <div class="ed-auth-heading">
+                <h1 id="login-title">
+                    Bienvenido de nuevo
+                </h1>
+
+                <p>
+                    Accede a tu espacio de trabajo corporativo.
+                </p>
+            </div>
+
+            <div class="alert alert-info small" role="note">
+                Interfaz de demostración.
+                Utiliza únicamente datos ficticios.
+                La autenticación todavía no está habilitada.
+            </div>
+
+            <form id="login-form"
+                  class="ed-auth-form"
+                  autocomplete="off"
+                  novalidate>
+
+                <fieldset id="login-fields" disabled
+                          class="border-0 p-0 m-0 ed-auth-form">
+
+                    <div>
+                        <label for="login-email"
+                               class="form-label">
+                            Correo electrónico
+                        </label>
+
+                        <input id="login-email"
+                               type="email"
+                               class="form-control"
+                               maxlength="254"
+                               placeholder="nombre@example.com"
+                               aria-describedby="email-error"
+                               required>
+
+                        <div id="email-error"
+                             class="invalid-feedback"></div>
+                    </div>
+
+                    <div>
+                        <label for="login-password"
+                               class="form-label">
+                            Contraseña
+                        </label>
+
+                        <div class="input-group">
+                            <input id="login-password"
+                                   type="password"
+                                   class="form-control"
+                                   maxlength="128"
+                                   aria-describedby="password-error"
+                                   required>
+
+                            <button id="password-toggle"
+                                    type="button"
+                                    class="btn btn-outline-secondary"
+                                    aria-label="Mostrar contraseña"
+                                    aria-controls="login-password"
+                                    aria-pressed="false">
+
+                                <i class="bi bi-eye"
+                                   aria-hidden="true"></i>
+                            </button>
+
+                            <div id="password-error"
+                                 class="invalid-feedback"></div>
+                        </div>
+                    </div>
+
+                    <div class="text-end">
+                        <a id="forgot-password"
+                           href="/auth/password-reset.html"
+                           class="link-primary text-decoration-none">
+                          ¿Has olvidado tu contraseña?
+                        </a>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary ed-auth-submit">
+                        Iniciar sesión
+                    </button>
+
+                </fieldset>
+
+                <div id="login-feedback"
+                     class="alert alert-info mb-0"
+                     role="status"
+                     aria-live="polite"
+                     hidden></div>
+
+            </form>
+
+            <noscript>
+                <p class="alert alert-warning mt-3">
+                    Esta interfaz requiere JavaScript.
+                </p>
+            </noscript>
+
+            <div class="ed-auth-security">
+                <i class="bi bi-shield-check"
+                   aria-hidden="true"></i>
+                <span>Portal de acceso corporativo</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="ed-auth-footer">
+        <p class="mb-2">
+            © 2026 Empresa S.L.
+        </p>
+
+        <a href="/public/privacy.html">
+            Privacidad
+        </a>
+
+        <span aria-hidden="true"> · </span>
+
+        <a href="/public/accessibility.html">
+            Accesibilidad
+        </a>
+    </footer>
+
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script type="module"
+            src="/assets/js/components/theme.js"></script>
+
+    <script type="module"
+            src="/assets/js/pages/auth/login.js"></script>
+
+</body>
+</html>

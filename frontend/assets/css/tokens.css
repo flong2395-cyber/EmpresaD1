@@ -1,0 +1,78 @@
+
+/* EmpresaD1 — Design System
+   Global Design Tokens v0.1.0
+*/
+
+:root {
+    /* Brand colors */
+    --ed-brand-primary: #ea580c;
+    --ed-brand-primary-hover: #c2410c;
+    --ed-brand-primary-active: #9a3412;
+    --ed-brand-primary-soft: #fff7ed;
+    --ed-brand-secondary: #49352a;
+
+    /* Semantic colors */
+    --ed-success: #15803d;
+    --ed-warning: #a16207;
+    --ed-danger: #b91c1c;
+    --ed-info: #0369a1;
+
+    /* Typography */
+    --ed-font-family: system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --ed-font-xs: 0.75rem;
+    --ed-font-sm: 0.875rem;
+    --ed-font-base: 1rem;
+    --ed-font-lg: 1.125rem;
+    --ed-font-xl: 1.25rem;
+    --ed-font-2xl: 1.5rem;
+    --ed-font-3xl: 1.875rem;
+    --ed-font-4xl: 2.25rem;
+
+    --ed-weight-normal: 400;
+    --ed-weight-medium: 500;
+    --ed-weight-semibold: 600;
+    --ed-weight-bold: 700;
+
+    --ed-line-height: 1.5;
+
+    /* Spacing */
+    --ed-space-1: 0.25rem;
+    --ed-space-2: 0.5rem;
+    --ed-space-3: 0.75rem;
+    --ed-space-4: 1rem;
+    --ed-space-5: 1.25rem;
+    --ed-space-6: 1.5rem;
+    --ed-space-8: 2rem;
+    --ed-space-10: 2.5rem;
+    --ed-space-12: 3rem;
+    --ed-space-16: 4rem;
+
+    /* Border radius */
+    --ed-radius-sm: 0.25rem;
+    --ed-radius-md: 0.5rem;
+    --ed-radius-lg: 0.75rem;
+    --ed-radius-xl: 1rem;
+    --ed-radius-full: 9999px;
+
+    /* Shadows */
+    --ed-shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
+    --ed-shadow-md: 0 4px 12px rgb(0 0 0 / 8%);
+    --ed-shadow-lg: 0 8px 24px rgb(0 0 0 / 12%);
+
+    /* Layout */
+    --ed-sidebar-width: 260px;
+    --ed-sidebar-collapsed-width: 72px;
+    --ed-header-height: 64px;
+    --ed-content-max-width: 1440px;
+    --ed-touch-target: 44px;
+
+    /* Motion */
+    --ed-transition-fast: 150ms ease;
+    --ed-transition-normal: 250ms ease;
+
+    /* Layering */
+    --ed-z-sidebar: 1020;
+    --ed-z-header: 1030;
+}

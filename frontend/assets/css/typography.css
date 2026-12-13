@@ -1,0 +1,76 @@
+
+/* EmpresaD1 — Typography */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin-top: 0;
+    margin-bottom: var(--ed-space-4);
+    color: var(--ed-text-primary);
+    font-weight: var(--ed-weight-semibold);
+    line-height: 1.25;
+    overflow-wrap: break-word;
+}
+
+h1 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+h2 {
+    font-size: var(--ed-font-3xl);
+}
+
+h3 {
+    font-size: var(--ed-font-2xl);
+}
+
+h4 {
+    font-size: var(--ed-font-xl);
+}
+
+h5 {
+    font-size: var(--ed-font-lg);
+}
+
+h6 {
+    font-size: var(--ed-font-base);
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: var(--ed-space-4);
+}
+
+small,
+.ed-text-sm {
+    font-size: var(--ed-font-sm);
+}
+
+.ed-text-xs {
+    font-size: var(--ed-font-xs);
+}
+
+.ed-text-muted {
+    color: var(--ed-text-muted);
+}
+
+.ed-text-secondary {
+    color: var(--ed-text-secondary);
+}
+
+.ed-text-brand {
+    color: var(--ed-action);
+}
+
+.ed-page-title {
+    margin-bottom: var(--ed-space-2);
+    font-weight: var(--ed-weight-bold);
+}
+
+.ed-page-description {
+    color: var(--ed-text-secondary);
+    font-size: var(--ed-font-base);
+}

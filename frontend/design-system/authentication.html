@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+
+    <title>
+        Interfaces de autenticación | EmpresaD1
+    </title>
+
+    <link rel="icon"
+          href="/assets/images/brand/logo.svg"
+          type="image/svg+xml">
+
+    <link rel="stylesheet"
+          href="/assets/css/main.css">
+
+    <link rel="stylesheet"
+          href="/assets/css/auth-demo.css">
+</head>
+
+<body class="ed-demo-page">
+
+    <a class="ed-skip-link" href="#main-content">
+        Saltar al contenido
+    </a>
+
+    <header class="ed-demo-header">
+
+        <div class="ed-container ed-demo-header-content">
+
+            <div class="ed-demo-brand">
+
+                <img src="/assets/images/brand/logo.svg"
+                     alt=""
+                     width="44"
+                     height="44">
+
+                <div>
+                    <strong>Empresa S.L.</strong>
+
+                    <div class="small text-body-secondary">
+                        Design System
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a href="/design-system/index.html"
+                   class="btn btn-outline-secondary">
+
+                    <i class="bi bi-arrow-left"
+                       aria-hidden="true"></i>
+
+                    Sistema de diseño
+
+                </a>
+
+                <button id="theme-toggle"
+                        type="button"
+                        class="btn btn-outline-secondary"
+                        aria-pressed="false">
+
+                    <i class="bi bi-moon"
+                       aria-hidden="true"></i>
+
+                    Cambiar tema
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main id="main-content"
+          class="ed-demo-main"
+          tabindex="-1">
+
+        <div class="ed-demo-heading">
+
+            <p class="small text-body-secondary">
+                DESARROLLO / AUTENTICACIÓN
+            </p>
+
+            <h1>Centro de interfaces</h1>
+
+            <p class="text-body-secondary">
+                Catálogo de pantallas del sistema de
+                identidad y control de acceso.
+            </p>
+
+        </div>
+
+        <div class="alert alert-warning" role="note">
+
+            <strong>Entorno de demostración.</strong>
+
+            Estas interfaces no autentican usuarios,
+            no conceden permisos y no crean sesiones.
+
+            Utiliza únicamente datos ficticios.
+
+        </div>
+
+        <section aria-label="Catálogo de autenticación">
+
+            <div id="demo-filters"
+                 class="ed-demo-filters"
+                 role="group"
+                 aria-label="Filtrar interfaces">
+
+                <button type="button"
+                        class="btn btn-primary"
+                        data-demo-category="all"
+                        aria-pressed="true"
+                        disabled>
+
+                    Todas
+
+                </button>
+
+                <button type="button"
+                        class="btn btn-outline-primary"
+                        data-demo-category="identity"
+                        aria-pressed="false"
+                        disabled>
+
+                    Identidad
+
+                </button>
+
+                <button type="button"
+                        class="btn btn-outline-primary"
+                        data-demo-category="recovery"
+                        aria-pressed="false"
+                        disabled>
+
+                    Recuperación
+
+                </button>
+
+                <button type="button"
+                        class="btn btn-outline-primary"
+                        data-demo-category="status"
+                        aria-pressed="false"
+                        disabled>
+
+                    Estados
+
+                </button>
+
+            </div>
+
+            <p id="demo-count"
+               class="small text-body-secondary"
+               role="status"
+               aria-live="polite">
+            </p>
+
+            <div id="demo-grid"
+                 class="ed-demo-grid">
+            </div>
+
+            <noscript>
+
+                <div class="alert alert-secondary">
+
+                    Activa JavaScript para utilizar
+                    el catálogo de interfaces.
+
+                </div>
+
+            </noscript>
+
+        </section>
+
+    </main>
+
+    <footer class="ed-demo-footer">
+
+        EmpresaD1 · Frontend Foundation · Desarrollo
+
+    </footer>
+
+    <script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script type="module"
+            src="/assets/js/components/theme.js"></script>
+
+    <script type="module"
+            src="/assets/js/pages/auth-demo.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+/**
+ * EmpresaD1 - Employee Calendar
+ * F4-C05-F04-D02
+ */
+
+.ed-calendar {
+    --ed-calendar-morning-bg: #fef3c7;
+    --ed-calendar-morning-text: #92400e;
+
+    --ed-calendar-afternoon-bg: #ffedd5;
+    --ed-calendar-afternoon-text: #9a3412;
+
+    --ed-calendar-night-bg: #dbeafe;
+    --ed-calendar-night-text: #1e40af;
+
+    --ed-calendar-rest-bg: #dcfce7;
+    --ed-calendar-rest-text: #166534;
+
+    --ed-calendar-vacation-bg: #f3e8ff;
+    --ed-calendar-vacation-text: #6b21a8;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    width: 100%;
+    min-width: 0;
+}
+
+[data-bs-theme="dark"] .ed-calendar {
+    --ed-calendar-morning-bg: #422006;
+    --ed-calendar-morning-text: #fde68a;
+
+    --ed-calendar-afternoon-bg: #431407;
+    --ed-calendar-afternoon-text: #fdba74;
+
+    --ed-calendar-night-bg: #172554;
+    --ed-calendar-night-text: #bfdbfe;
+
+    --ed-calendar-rest-bg: #052e16;
+    --ed-calendar-rest-text: #bbf7d0;
+
+    --ed-calendar-vacation-bg: #3b0764;
+    --ed-calendar-vacation-text: #e9d5ff;
+}
+
+.ed-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.ed-calendar-month-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    text-transform: capitalize;
+    color: var(--bs-body-color);
+}
+
+.ed-calendar-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0.25rem;
+}
+
+.ed-calendar-weekday {
+    padding: 0.25rem 0;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+
+    color: var(--bs-secondary-color);
+}
+
+.ed-calendar-weekday abbr {
+    text-decoration: none;
+    cursor: default;
+}
+
+.ed-calendar-cell {
+    padding: 0;
+    vertical-align: middle;
+}
+
+.ed-calendar-day {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 48px;
+    aspect-ratio: 1 / 1;
+
+    padding: 0.25rem;
+
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.5rem;
+
+    background: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+}
+
+.ed-calendar-day-number {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+}
+
+.ed-calendar-shift-code {
+    min-height: 0.875rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.ed-calendar-day[data-shift-type="morning"] {
+    background: var(--ed-calendar-morning-bg);
+    color: var(--ed-calendar-morning-text);
+}
+
+.ed-calendar-day[data-shift-type="afternoon"] {
+    background: var(--ed-calendar-afternoon-bg);
+    color: var(--ed-calendar-afternoon-text);
+}
+
+.ed-calendar-day[data-shift-type="night"] {
+    background: var(--ed-calendar-night-bg);
+    color: var(--ed-calendar-night-text);
+}
+
+.ed-calendar-day[data-shift-type="rest"] {
+    background: var(--ed-calendar-rest-bg);
+    color: var(--ed-calendar-rest-text);
+}
+
+.ed-calendar-day[data-shift-type="vacation"] {
+    background: var(--ed-calendar-vacation-bg);
+    color: var(--ed-calendar-vacation-text);
+}
+
+.ed-calendar-day.ed-calendar-reference-date {
+    border: 2px solid #c2410c;
+}
+
+[data-bs-theme="dark"]
+.ed-calendar-day.ed-calendar-reference-date {
+    border-color: #fb923c;
+}
+
+.ed-calendar-multiple {
+    position: absolute;
+    top: 0.125rem;
+    right: 0.25rem;
+
+    font-size: 0.625rem;
+    font-weight: 700;
+}
+
+.ed-calendar-empty-message {
+    margin: 0;
+    padding: 1rem;
+    text-align: center;
+    color: var(--bs-secondary-color);
+}
+
+@media (max-width: 479.98px) {
+    .ed-calendar {
+        gap: 0.5rem;
+    }
+
+    .ed-calendar-table {
+        border-spacing: 0.125rem;
+    }
+
+    .ed-calendar-day {
+        min-height: 38px;
+        padding: 0.125rem;
+        border-radius: 0.375rem;
+    }
+
+    .ed-calendar-day-number {
+        font-size: 0.75rem;
+    }
+
+    .ed-calendar-shift-code {
+        font-size: 0.625rem;
+    }
+
+    .ed-calendar-weekday {
+        font-size: 0.625rem;
+    }
+}

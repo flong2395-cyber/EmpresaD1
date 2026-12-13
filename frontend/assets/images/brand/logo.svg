@@ -1,0 +1,21 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 76">
+
+    <path d="M25 29L15 69H49L39 29Z" fill="#EA580C"></path>
+
+    <g stroke="#EA580C" stroke-width="7" stroke-linecap="round">
+
+        <path d="M32 25L16 9"></path>
+        <path d="M32 25L48 9"></path>
+        <path d="M32 25L48 41"></path>
+        <path d="M32 25L16 41"></path>
+
+    </g>
+
+    <circle cx="32" cy="25" r="5" fill="#C2410C"></circle>
+
+    <path d="M27 69V57
+             Q27 52 32 52
+             Q37 52 37 57V69Z" fill="#49352A"></path>
+
+</svg>

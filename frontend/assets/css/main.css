@@ -1,0 +1,26 @@
+
+/* EmpresaD1 — Main Stylesheet */
+
+/* Third-party dependencies */
+@import url("../vendor/bootstrap/css/bootstrap.min.css");
+@import url("../vendor/bootstrap-icons/font/bootstrap-icons.min.css");
+
+/* Design System */
+@import url("./tokens.css");
+@import url("./themes/light.css");
+@import url("./themes/dark.css");
+
+/* Global styles */
+@import url("./base.css");
+@import url("./typography.css");
+@import url("./layout.css");
+@import url("./components.css");
+@import url("./utilities.css");
+
+/* Application areas */
+@import url("./corporate.css");
+@import url("./workspace.css");
+@import url("./administration.css");
+
+/* Responsive adjustments */
+@import url("./responsive.css");

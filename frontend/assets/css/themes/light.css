@@ -1,0 +1,46 @@
+
+/* EmpresaD1 — Light Theme */
+
+:root,
+[data-bs-theme="light"] {
+    color-scheme: light;
+
+    --ed-background: #f8fafc;
+    --ed-surface: #ffffff;
+    --ed-surface-secondary: #f1f5f9;
+
+    --ed-text-primary: #1e293b;
+    --ed-text-secondary: #475569;
+    --ed-text-muted: #64748b;
+
+    --ed-border: #e2e8f0;
+    --ed-border-strong: #94a3b8;
+
+    --ed-action: #c2410c;
+    --ed-action-hover: #9a3412;
+    --ed-action-text: #ffffff;
+    --ed-action-soft: #fff7ed;
+
+    --ed-focus: #c2410c;
+
+    --ed-sidebar-background: #ffffff;
+    --ed-sidebar-text: #334155;
+    --ed-sidebar-active-background: #fff7ed;
+    --ed-sidebar-active-text: #9a3412;
+
+    --ed-header-background: #ffffff;
+    --ed-input-background: #ffffff;
+
+    /* Bootstrap integration */
+    --bs-body-bg: var(--ed-background);
+    --bs-body-color: var(--ed-text-primary);
+    --bs-secondary-color: var(--ed-text-secondary);
+    --bs-tertiary-bg: var(--ed-surface-secondary);
+    --bs-border-color: var(--ed-border);
+    --bs-primary: #c2410c;
+    --bs-primary-rgb: 194, 65, 12;
+    --bs-link-color: #c2410c;
+    --bs-link-hover-color: #9a3412;
+    --bs-link-color-rgb: 194, 65, 12;
+    --bs-link-hover-color-rgb: 154, 52, 18;
+}
