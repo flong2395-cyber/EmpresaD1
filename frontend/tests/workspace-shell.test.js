@@ -69,7 +69,7 @@ test("Dashboard is available", () => {
 
 test("Pending modules remain unavailable", () => {
     getWorkspaceShellNavigation()
-        .filter(item => !['dashboard', 'incidents', 'maintenance'].includes(item.id))
+        .filter(item => !['dashboard', 'incidents', 'maintenance', 'documents'].includes(item.id))
         .forEach(item => {
             assert.equal(item.available, false);
         });
@@ -77,7 +77,7 @@ test("Pending modules remain unavailable", () => {
 
 test("Unavailable routes cannot become active", () => {
     const items = getWorkspaceShellNavigation(
-        WORKSPACE_ROUTES.DOCUMENTS
+        WORKSPACE_ROUTES.COMMUNICATIONS
     );
 
     assert.equal(
@@ -135,7 +135,7 @@ test("Shell model uses dashboard route", () => {
 
 test("Shell rejects unavailable destinations", () => {
     const model = getWorkspaceShellModel(
-        WORKSPACE_ROUTES.DOCUMENTS
+        WORKSPACE_ROUTES.COMMUNICATIONS
     );
 
     assert.equal(model.currentRoute, null);

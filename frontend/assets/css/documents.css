@@ -1,0 +1,1398 @@
+
+/* ==================================================
+   EmpresaD1 — Gestión documental
+   F4-C05-F07-I-R01
+   ================================================== */
+
+.ed-documents {
+    --doc-surface: var(--bs-body-bg);
+    --doc-muted: var(--bs-secondary-color);
+    --doc-border: var(--bs-border-color);
+    --doc-control-border: #94a3b8;
+    --doc-accent: #c2410c;
+    --doc-accent-soft: #fff7ed;
+    --doc-focus: #005fcc;
+    --doc-shadow: 0 2px 8px rgb(15 23 42 / 4%);
+
+    display: grid;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+[data-bs-theme="light"] .ed-documents {
+    --doc-surface: #ffffff;
+}
+
+[data-bs-theme="dark"] .ed-documents {
+    --doc-surface: #1f2937;
+    --doc-control-border: #94a3b8;
+    --doc-accent: #fb923c;
+    --doc-accent-soft: #422006;
+    --doc-focus: #ffffff;
+    --doc-shadow: none;
+}
+
+/* Cabecera */
+
+.ed-documents > header {
+    display: grid;
+    gap: .35rem;
+}
+
+.ed-documents > header h1 {
+    margin: 0;
+    font-size: clamp(1.65rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
+
+.ed-documents > header p {
+    margin: 0;
+    color: var(--doc-muted);
+}
+
+.ed-documents > label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    padding: .85rem 1rem;
+    background: var(--doc-surface);
+    border: 1px solid var(--doc-border);
+    border-radius: .75rem;
+    font-size: .875rem;
+}
+
+/* Indicadores */
+
+.ed-documents-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.ed-documents-card {
+    position: relative;
+    min-width: 0;
+    padding: 1.25rem;
+    background: var(--doc-surface);
+    border: 1px solid var(--doc-border);
+    border-top: 3px solid var(--doc-accent);
+    border-radius: .75rem;
+    box-shadow: var(--doc-shadow);
+}
+
+.ed-documents-card h2 {
+    margin: 0 0 .85rem;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--doc-muted);
+}
+
+.ed-documents-card p {
+    margin: 0;
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.ed-documents-card:nth-child(1) {
+    border-top-color: #16a34a;
+}
+
+.ed-documents-card:nth-child(2) {
+    border-top-color: #ea580c;
+}
+
+.ed-documents-card:nth-child(3) {
+    border-top-color: #0284c7;
+}
+
+.ed-documents-card:nth-child(4) {
+    border-top-color: #ca8a04;
+}
+
+/* Paneles */
+
+.ed-documents-panel {
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1px solid var(--doc-border);
+    border-radius: .85rem;
+    background: var(--doc-surface);
+    box-shadow: var(--doc-shadow);
+}
+
+.ed-documents-panel h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.ed-documents-panel h3 {
+    margin: 1.5rem 0 .85rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.ed-documents-panel h4 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.ed-documents-panel h5 {
+    margin-top: 1.25rem;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.ed-documents-panel p {
+    overflow-wrap: anywhere;
+}
+
+.ed-documents-panel .ed-documents-panel {
+    margin-top: 1rem;
+    box-shadow: none;
+}
+
+/* Listas */
+
+.ed-documents-panel ul,
+.ed-documents-panel ol {
+    display: grid;
+    gap: .65rem;
+    margin: .75rem 0;
+    padding-inline-start: 1.5rem;
+}
+
+.ed-documents-panel ul > li,
+.ed-documents-panel ol > li {
+    padding: .65rem .75rem;
+    border: 1px solid var(--doc-border);
+    border-radius: .5rem;
+    overflow-wrap: anywhere;
+}
+
+.ed-documents-panel li .ed-documents-button {
+    margin: .35rem;
+}
+
+/* Formularios y filtros */
+
+.ed-documents-filters {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 1rem;
+}
+
+.ed-documents-field {
+    display: grid;
+    gap: .4rem;
+    min-width: 0;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.ed-documents input:not([type="checkbox"]):not([type="radio"]),
+.ed-documents select,
+.ed-documents textarea {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    padding: .65rem .8rem;
+    border: 1px solid var(--doc-control-border);
+    border-radius: .5rem;
+    background: var(--doc-surface);
+    color: var(--bs-body-color);
+    font-family: inherit;
+    font-size: .875rem;
+    font-weight: 400;
+}
+
+.ed-documents-field input,
+.ed-documents-field select,
+.ed-documents-field textarea {
+    width: 100%;
+}
+
+.ed-documents-field textarea {
+    min-height: 7rem;
+    resize: vertical;
+}
+
+.ed-documents input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    vertical-align: middle;
+    accent-color: var(--doc-accent);
+}
+
+.ed-documents input[type="file"] {
+    width: 100%;
+    overflow: hidden;
+}
+
+.ed-documents input::file-selector-button {
+    margin-inline-end: .75rem;
+    padding: .45rem .7rem;
+    border: 1px solid var(--doc-border);
+    border-radius: .35rem;
+    background: var(--doc-accent-soft);
+    color: var(--doc-accent);
+    font: inherit;
+}
+
+.ed-documents-panel form:not(.ed-documents-filters) {
+    display: grid;
+    gap: .85rem;
+    margin-block: 1rem;
+    max-width: 42rem;
+}
+
+.ed-documents-panel fieldset label {
+    display: block;
+}
+
+/* Botones */
+
+.ed-documents-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-width: 0;
+    min-height: 44px;
+    padding: .6rem 1rem;
+    border: 1px solid var(--doc-control-border);
+    border-radius: .5rem;
+    background: var(--doc-surface);
+    color: var(--bs-body-color);
+    font-family: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
+}
+
+.ed-documents-button:hover:not(:disabled) {
+    background: var(--doc-accent-soft);
+    border-color: var(--doc-accent);
+    color: var(--doc-accent);
+}
+
+.ed-documents-button[type="submit"] {
+    background: var(--doc-accent);
+    border-color: var(--doc-accent);
+    color: #ffffff;
+}
+
+[data-bs-theme="dark"]
+.ed-documents-button[type="submit"] {
+    color: #111827;
+}
+
+.ed-documents-button[type="submit"]:hover:not(:disabled) {
+    background: var(--doc-accent-soft);
+    color: var(--doc-accent);
+}
+
+.ed-documents-button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* Accesibilidad */
+
+.ed-documents :focus-visible {
+    outline: 3px solid var(--doc-focus);
+    outline-offset: 3px;
+}
+
+.ed-documents [hidden] {
+    display: none !important;
+}
+
+/* Biblioteca documental */
+
+.ed-documents-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--doc-border);
+    border-radius: .6rem;
+}
+
+.ed-documents-table {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: .875rem;
+}
+
+.ed-documents-table caption {
+    caption-side: top;
+    padding: .85rem 1rem;
+    color: var(--doc-muted);
+    font-size: .8rem;
+}
+
+.ed-documents-table thead {
+    background: var(--bs-tertiary-bg);
+}
+
+.ed-documents-table th {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ed-documents-table th,
+.ed-documents-table td {
+    padding: .85rem 1rem;
+    border-bottom: 1px solid var(--doc-border);
+    vertical-align: middle;
+}
+
+.ed-documents-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ed-documents-table tbody tr:hover {
+    background: var(--doc-accent-soft);
+}
+
+.ed-documents-table td:nth-child(2) {
+    min-width: 13rem;
+    font-weight: 600;
+}
+
+.ed-documents-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .75rem;
+    margin-top: 1rem;
+    font-size: .875rem;
+}
+
+/* Detalle documental */
+
+.ed-documents-details {
+    display: grid;
+    grid-template-columns:
+        minmax(8rem, 1fr) minmax(0, 2fr);
+    gap: 0;
+    margin-block: 1rem;
+}
+
+.ed-documents-details dt,
+.ed-documents-details dd {
+    min-width: 0;
+    margin: 0;
+    padding: .75rem;
+    border-bottom: 1px solid var(--doc-border);
+    overflow-wrap: anywhere;
+}
+
+.ed-documents-details dt {
+    color: var(--doc-muted);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.ed-documents-details dd {
+    font-weight: 500;
+}
+
+/* Versionado y adjuntos */
+
+.ed-documents details {
+    margin-block: .85rem;
+    padding: 1rem;
+    border: 1px solid var(--doc-border);
+    border-radius: .65rem;
+}
+
+.ed-documents summary {
+    color: var(--doc-accent);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ed-documents-preview {
+    display: block;
+    max-width: min(100%, 18rem);
+    max-height: 12rem;
+    margin-block: .75rem;
+    border: 1px solid var(--doc-border);
+    border-radius: .5rem;
+    object-fit: contain;
+}
+
+.ed-documents-panel nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.ed-documents [role="alert"]:not(:empty) {
+    padding: .85rem 1rem;
+    border: 1px solid var(--bs-danger-border-subtle);
+    border-radius: .5rem;
+    background: var(--bs-danger-bg-subtle);
+    color: var(--bs-danger-text-emphasis);
+}
+
+/* Responsive */
+
+@media (max-width: 1199.98px) {
+    .ed-documents-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .ed-documents {
+        gap: 1rem;
+    }
+
+    .ed-documents-panel,
+    .ed-documents-card {
+        padding: 1rem;
+    }
+
+    .ed-documents-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .ed-documents > label {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ed-documents > label select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .ed-documents-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .ed-documents-details {
+        grid-template-columns: 1fr;
+    }
+
+    .ed-documents-details dt {
+        padding-bottom: .25rem;
+        border-bottom: 0;
+    }
+
+    .ed-documents-details dd {
+        padding-top: .25rem;
+    }
+
+    .ed-documents-pagination {
+        justify-content: center;
+    }
+
+    .ed-documents-panel li .ed-documents-button {
+        display: flex;
+        width: 100%;
+        margin: .5rem 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ed-documents * {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* F07-I-R02 — Corrección de tabla */
+
+.ed-documents-table {
+    table-layout: auto;
+    min-width: 1500px;
+}
+
+.ed-documents-table td,
+.ed-documents-table th {
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.ed-documents-table th:first-child,
+.ed-documents-table td:first-child {
+    min-width: 135px;
+    white-space: nowrap;
+}
+
+.ed-documents-table td:nth-child(2) {
+    min-width: 220px;
+}
+
+.ed-documents-table td:last-child {
+    min-width: 135px;
+}
+
+.ed-documents-table .ed-documents-button {
+    min-width: 110px;
+    width: auto;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.ed-documents-table td {
+    padding: .75rem;
+}
+
+.ed-documents-table tbody tr {
+    height: auto;
+}
+
+/* Mejorar presentación de listas */
+
+.ed-documents-panel ul {
+    list-style: none;
+    padding-inline-start: 0;
+}
+
+.ed-documents-panel ul ul {
+    padding-inline-start: 1rem;
+}
+
+.ed-documents-panel > p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==================================================
+   F07-I-R02 — Navegación documental
+   ================================================== */
+
+.ed-documents-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem;
+    border: 1px solid var(--doc-border);
+    border-radius: .75rem;
+    background: var(--doc-surface);
+}
+
+.ed-documents-nav-button {
+    display: inline-flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    min-height: 48px;
+    min-width: 0;
+    padding: .75rem 1rem;
+    border: 1px solid transparent;
+    border-radius: .5rem;
+    background: transparent;
+    color: var(--bs-body-color);
+    font-family: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        color 150ms ease;
+}
+
+.ed-documents-nav-button i {
+    flex-shrink: 0;
+    font-size: 1.1rem;
+}
+
+.ed-documents-nav-button span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.ed-documents-nav-button:hover {
+    background: var(--doc-accent-soft);
+    color: var(--doc-accent);
+}
+
+.ed-documents-nav-button.is-active {
+    background: var(--doc-accent-soft);
+    border-color: var(--doc-accent);
+    color: var(--doc-accent);
+}
+
+.ed-documents-nav-button:focus-visible {
+    outline: 3px solid var(--doc-focus);
+    outline-offset: 3px;
+}
+
+/* Contenedores de las vistas */
+
+.ed-documents-view {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.ed-documents-view[hidden] {
+    display: none !important;
+}
+
+.ed-documents-view > * {
+    min-width: 0;
+}
+
+/* Tablet y móvil */
+
+@media (max-width: 767.98px) {
+    .ed-documents-navigation {
+        display: grid;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .ed-documents-nav-button {
+        flex-direction: column;
+        gap: .35rem;
+        padding: .75rem .5rem;
+        text-align: center;
+        min-height: 64px;
+    }
+
+    .ed-documents-view {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .ed-documents-nav-button {
+        font-size: .75rem;
+    }
+}
+
+/* Movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+    .ed-documents-nav-button {
+        transition: none;
+    }
+}
+
+
+/* ==================================================
+   F07-I-R02.3 — Presentación documental
+   ================================================== */
+
+.ed-documents-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .75rem;
+}
+
+.ed-documents-card-header h2 {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.ed-documents-indicator-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: .65rem;
+    font-size: 1.25rem;
+}
+
+/* Documentos vigentes */
+
+.ed-documents-card:nth-child(1)
+.ed-documents-indicator-icon {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+/* Lecturas pendientes */
+
+.ed-documents-card:nth-child(2)
+.ed-documents-indicator-icon {
+    color: #c2410c;
+    background: #ffedd5;
+}
+
+/* Aprobaciones pendientes */
+
+.ed-documents-card:nth-child(3)
+.ed-documents-indicator-icon {
+    color: #0369a1;
+    background: #e0f2fe;
+}
+
+/* Próximas revisiones */
+
+.ed-documents-card:nth-child(4)
+.ed-documents-indicator-icon {
+    color: #854d0e;
+    background: #fef3c7;
+}
+
+
+/* ==================================================
+   Etiquetas de estado
+   ================================================== */
+
+.ed-documents-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    max-width: 100%;
+    padding: .35rem .65rem;
+    border: 1px solid transparent;
+    border-radius: .4rem;
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.ed-documents-status i {
+    flex-shrink: 0;
+}
+
+.ed-documents-status--neutral {
+    color: #475569;
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.ed-documents-status--success {
+    color: #166534;
+    background: #dcfce7;
+    border-color: #bbf7d0;
+}
+
+.ed-documents-status--warning {
+    color: #854d0e;
+    background: #fef3c7;
+    border-color: #fde68a;
+}
+
+.ed-documents-status--info {
+    color: #075985;
+    background: #e0f2fe;
+    border-color: #bae6fd;
+}
+
+.ed-documents-status--danger {
+    color: #991b1b;
+    background: #fee2e2;
+    border-color: #fecaca;
+}
+
+
+/* ==================================================
+   Tema oscuro
+   ================================================== */
+
+[data-bs-theme="dark"] .ed-documents-status--neutral {
+    color: #cbd5e1;
+    background: #334155;
+    border-color: #64748b;
+}
+
+[data-bs-theme="dark"] .ed-documents-status--success,
+[data-bs-theme="dark"]
+.ed-documents-card:nth-child(1)
+.ed-documents-indicator-icon {
+    color: #86efac;
+    background: #14532d;
+    border-color: #166534;
+}
+
+[data-bs-theme="dark"] .ed-documents-status--warning,
+[data-bs-theme="dark"]
+.ed-documents-card:nth-child(4)
+.ed-documents-indicator-icon {
+    color: #fde68a;
+    background: #422006;
+    border-color: #854d0e;
+}
+
+[data-bs-theme="dark"] .ed-documents-status--info,
+[data-bs-theme="dark"]
+.ed-documents-card:nth-child(3)
+.ed-documents-indicator-icon {
+    color: #7dd3fc;
+    background: #082f49;
+    border-color: #075985;
+}
+
+[data-bs-theme="dark"] .ed-documents-status--danger {
+    color: #fca5a5;
+    background: #450a0a;
+    border-color: #991b1b;
+}
+
+[data-bs-theme="dark"]
+.ed-documents-card:nth-child(2)
+.ed-documents-indicator-icon {
+    color: #fdba74;
+    background: #431407;
+}
+
+
+/* ==================================================
+   Ajustes de tabla
+   ================================================== */
+
+.ed-documents-table th:nth-child(8),
+.ed-documents-table td:nth-child(8) {
+    min-width: 185px;
+}
+
+.ed-documents-table td:nth-child(9),
+.ed-documents-table td:nth-child(10) {
+    white-space: nowrap;
+}
+
+.ed-documents-table td {
+    vertical-align: middle;
+}
+
+@media (max-width: 575.98px) {
+    .ed-documents-indicator-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+}
+
+
+/* ==================================================
+   F07-I-R02.4 — Gestión de versiones documentales
+   ================================================== */
+
+.ed-documents-workflow-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    min-width: 0;
+    padding: 1rem;
+}
+
+.ed-documents-workflow-item
+.ed-documents-button {
+    margin-inline-start: auto;
+}
+
+.ed-documents-file-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: .65rem;
+    background: var(--doc-accent-soft);
+    color: var(--doc-accent);
+    font-size: 1.25rem;
+}
+
+
+/* Cabecera de versiones */
+
+.ed-documents-version-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--doc-border);
+}
+
+.ed-documents-version-header h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.ed-documents-current-version {
+    display: inline-flex;
+    align-items: center;
+    padding: .35rem .65rem;
+    border-radius: .4rem;
+    border: 1px solid #bbf7d0;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+[data-bs-theme="dark"]
+.ed-documents-current-version {
+    border-color: #166534;
+    background: #14532d;
+    color: #86efac;
+}
+
+
+/* Historial documental */
+
+.ed-documents-panel ol {
+    display: grid;
+    gap: .75rem;
+    padding-inline-start: 1.5rem;
+}
+
+.ed-documents-panel ol li {
+    padding: .75rem 1rem;
+    border-inline-start: 3px solid var(--doc-accent);
+    border-radius: .25rem;
+    overflow-wrap: anywhere;
+}
+
+
+/* Adaptación móvil */
+
+@media (max-width: 575.98px) {
+
+    .ed-documents-workflow-item {
+        align-items: flex-start;
+        gap: .65rem;
+    }
+
+    .ed-documents-workflow-item
+    .ed-documents-button {
+        flex-basis: 100%;
+        margin-inline-start: 0;
+    }
+
+    .ed-documents-version-header {
+        gap: .5rem;
+    }
+
+    .ed-documents-version-header h4 {
+        flex-basis: 100%;
+    }
+}
+
+
+/* ==================================================
+   F07-I-R02.5 — Documentos asignados
+   ================================================== */
+
+.ed-documents-assignment {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    min-width: 0;
+}
+
+.ed-documents-assignment-content {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.ed-documents-assignment-content strong {
+    display: block;
+    margin-bottom: .35rem;
+    font-size: .95rem;
+    overflow-wrap: anywhere;
+}
+
+.ed-documents-assignment-content p {
+    margin: .25rem 0;
+    color: var(--doc-muted);
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.ed-documents-assignment-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .75rem;
+}
+
+.ed-documents-assignment-required {
+    display: inline-flex;
+    align-items: center;
+    padding: .35rem .65rem;
+    border: 1px solid var(--doc-border);
+    border-radius: .4rem;
+    font-size: .75rem;
+    font-weight: 500;
+}
+
+.ed-documents-assignment > button {
+    align-self: center;
+    margin-inline-start: auto;
+}
+
+
+/* Mensajes de error */
+
+.ed-documents-view [role="alert"]:empty {
+    display: none;
+}
+
+.ed-documents-view [role="alert"]:not(:empty) {
+    padding: .85rem 1rem;
+    border: 1px solid #fecaca;
+    border-radius: .5rem;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+[data-bs-theme="dark"]
+.ed-documents-view [role="alert"]:not(:empty) {
+    border-color: #991b1b;
+    background: #450a0a;
+    color: #fca5a5;
+}
+
+
+/* Adaptación móvil */
+
+@media (max-width: 575.98px) {
+
+    .ed-documents-assignment {
+        gap: .75rem;
+        padding: 1rem;
+    }
+
+    .ed-documents-assignment-content {
+        flex-basis: 0;
+    }
+
+    .ed-documents-assignment > button {
+        flex-basis: 100%;
+        margin-inline-start: 0;
+    }
+}
+
+
+/* ==================================================
+   F07-I-R02.6 — Dashboard de distribución
+   ================================================== */
+
+.ed-documents-distribution-dashboard {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+    margin-top: 1.25rem;
+}
+
+.ed-documents-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.ed-documents-metric {
+    --metric-color: var(--doc-accent);
+
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.25rem;
+    background: var(--doc-surface);
+    border: 1px solid var(--doc-border);
+    border-top: 3px solid var(--metric-color);
+    border-radius: .75rem;
+}
+
+.ed-documents-metric-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem;
+    font-size: .85rem;
+    color: var(--doc-muted);
+}
+
+.ed-documents-metric-header i {
+    flex-shrink: 0;
+    color: var(--metric-color);
+    font-size: 1.35rem;
+}
+
+.ed-documents-metric-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--metric-color);
+    overflow-wrap: anywhere;
+}
+
+
+/* Colores semánticos */
+
+.ed-documents-metric--info {
+    --metric-color: #0369a1;
+}
+
+.ed-documents-metric--warning {
+    --metric-color: #a16207;
+}
+
+.ed-documents-metric--success {
+    --metric-color: #15803d;
+}
+
+.ed-documents-metric--danger {
+    --metric-color: #b91c1c;
+}
+
+
+/* Paneles analíticos */
+
+.ed-documents-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.ed-documents-dashboard-panel {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.25rem;
+    background: var(--doc-surface);
+    border: 1px solid var(--doc-border);
+    border-radius: .75rem;
+}
+
+.ed-documents-dashboard-panel h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.ed-documents-metric-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding: .85rem 0;
+    border-bottom: 1px solid var(--doc-border);
+    font-size: .85rem;
+}
+
+.ed-documents-metric-row span {
+    color: var(--doc-muted);
+}
+
+.ed-documents-metric-row strong {
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   Gráfico circular de cumplimiento
+   ================================================== */
+
+.ed-documents-compliance-layout {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.ed-documents-compliance-ring {
+    --completion: 0%;
+    --ring-track: #e2e8f0;
+    --ring-fill: #16a34a;
+
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 150px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--ring-fill) 0% var(--completion),
+        var(--ring-track) var(--completion) 100%
+    );
+}
+
+.ed-documents-compliance-ring::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: var(--doc-surface);
+    z-index: -1;
+}
+
+.ed-documents-compliance-ring strong {
+    max-width: 75%;
+    text-align: center;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.ed-documents-compliance-ring--unknown strong {
+    font-size: .85rem;
+    color: var(--doc-muted);
+}
+
+.ed-documents-dashboard-note {
+    margin: 0;
+    font-size: .8rem;
+    color: var(--doc-muted);
+    line-height: 1.6;
+}
+
+
+/* ==================================================
+   Control de revisiones
+   ================================================== */
+
+.ed-documents-review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+}
+
+.ed-documents-review-grid .ed-documents-metric {
+    padding: 1rem;
+}
+
+
+/* ==================================================
+   Distribución por departamento
+   ================================================== */
+
+.ed-documents-department-item {
+    display: grid;
+    gap: .5rem;
+}
+
+.ed-documents-department-item
+.ed-documents-metric-row {
+    padding: .35rem 0;
+    border-bottom: 0;
+}
+
+.ed-documents-department-track {
+    height: 12px;
+    overflow: hidden;
+    background: #e2e8f0;
+    border-radius: 999px;
+}
+
+.ed-documents-department-bar {
+    height: 100%;
+    background: var(--doc-accent);
+    border-radius: inherit;
+}
+
+
+/* ==================================================
+   Tema oscuro
+   ================================================== */
+
+[data-bs-theme="dark"] .ed-documents-metric--info {
+    --metric-color: #7dd3fc;
+}
+
+[data-bs-theme="dark"] .ed-documents-metric--warning {
+    --metric-color: #fcd34d;
+}
+
+[data-bs-theme="dark"] .ed-documents-metric--success {
+    --metric-color: #86efac;
+}
+
+[data-bs-theme="dark"] .ed-documents-metric--danger {
+    --metric-color: #fca5a5;
+}
+
+[data-bs-theme="dark"]
+.ed-documents-compliance-ring {
+    --ring-track: #475569;
+    --ring-fill: #4ade80;
+}
+
+[data-bs-theme="dark"]
+.ed-documents-department-track {
+    background: #475569;
+}
+
+
+/* ==================================================
+   Responsive
+   ================================================== */
+
+@media (max-width: 1199.98px) {
+
+    .ed-documents-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ed-documents-analytics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .ed-documents-metrics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ed-documents-review-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ed-documents-compliance-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ed-documents-compliance-ring {
+        justify-self: center;
+    }
+
+    .ed-documents-dashboard-panel {
+        padding: 1rem;
+    }
+
+    .ed-documents-metric-value {
+        font-size: 1.5rem;
+    }
+}
