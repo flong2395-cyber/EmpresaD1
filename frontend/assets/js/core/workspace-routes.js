@@ -14,7 +14,8 @@ export const WORKSPACE_ROUTES = Object.freeze({
 
 const AVAILABLE_ROUTES = Object.freeze([
     WORKSPACE_ROUTES.DASHBOARD,
-    WORKSPACE_ROUTES.INCIDENTS
+    WORKSPACE_ROUTES.INCIDENTS,
+    WORKSPACE_ROUTES.MAINTENANCE
 ]);
 
 export function getWorkspaceRoute(key) {

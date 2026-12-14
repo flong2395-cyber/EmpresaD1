@@ -69,7 +69,7 @@ test("Dashboard is available", () => {
 
 test("Pending modules remain unavailable", () => {
     getWorkspaceShellNavigation()
-        .filter(item => !['dashboard', 'incidents'].includes(item.id))
+        .filter(item => !['dashboard', 'incidents', 'maintenance'].includes(item.id))
         .forEach(item => {
             assert.equal(item.available, false);
         });
